@@ -76,7 +76,7 @@ pub fn fetch() -> ProviderReport {
                 name: "Claude".into(),
                 plan: None,
                 status: ProviderStatus::AuthRequired,
-                status_message: Some("Sign in to Claude Code to sync".into()),
+                status_message: Some("Sign in required".into()),
                 login_command: Some("claude auth login".into()),
                 groups: vec![],
                 footer_note: None,
@@ -108,9 +108,9 @@ pub fn fetch() -> ProviderReport {
 
     if access_token.is_empty() {
         let msg = if creds.login_ended.is_some() {
-            "Session expired — sign in to sync".to_string()
+            "Session expired".to_string()
         } else {
-            "Sign in to Claude Code to sync".to_string()
+            "Sign in required".to_string()
         };
         return ProviderReport {
             id: "claude".into(),
@@ -161,7 +161,7 @@ pub fn fetch() -> ProviderReport {
             name: "Claude".into(),
             plan,
             status: ProviderStatus::AuthRequired,
-            status_message: Some("Session expired — sign in to sync".into()),
+            status_message: Some("Session expired".into()),
             login_command: Some("claude auth login".into()),
             groups: vec![],
             footer_note: None,

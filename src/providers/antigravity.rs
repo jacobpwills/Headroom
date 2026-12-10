@@ -91,7 +91,7 @@ pub fn fetch() -> ProviderReport {
                 ProviderStatus::Error
             },
             status_message: Some(if auth_needed {
-                "Sign in to Antigravity to sync".into()
+                "Sign in required".into()
             } else if !stderr.is_empty() {
                 first_line(&stderr)
             } else if !stdout.is_empty() {

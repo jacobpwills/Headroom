@@ -30,8 +30,8 @@ use crate::launch_agent;
 use crate::model::Snapshot;
 use crate::providers;
 
-const POPOVER_WIDTH: f64 = 318.0;
-const INITIAL_HEIGHT: f64 = 250.0;
+const POPOVER_WIDTH: f64 = 340.0;
+const INITIAL_HEIGHT: f64 = 276.0;
 const AUTO_REFRESH_SECS: f64 = 120.0;
 const STALE_ON_OPEN_SECS: u64 = 30;
 const POPOVER_HTML: &str = include_str!("popover.html");
@@ -206,7 +206,7 @@ define_class!(
                 }
                 "resize" => {
                     if let Some(h) = val.get("height").and_then(|v| v.as_f64()) {
-                        let clamped = h.clamp(160.0, 640.0);
+                        let clamped = h.clamp(160.0, 680.0);
                         if let Some(popover) = self.ivars().popover.borrow().as_ref() {
                             popover.setContentSize(NSSize::new(POPOVER_WIDTH, clamped));
                         }
