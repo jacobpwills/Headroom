@@ -25,17 +25,19 @@ use objc2_web_kit::{
     WKUserContentController, WKWebView, WKWebViewConfiguration,
 };
 
+use crate::config::AppConfig;
 use crate::launch_agent;
 use crate::model::Snapshot;
 use crate::providers;
 
-const POPOVER_WIDTH: f64 = 316.0;
-const INITIAL_HEIGHT: f64 = 340.0;
+const POPOVER_WIDTH: f64 = 342.0;
+const INITIAL_HEIGHT: f64 = 420.0;
 const AUTO_REFRESH_SECS: f64 = 120.0;
 const STALE_ON_OPEN_SECS: u64 = 30;
 const POPOVER_HTML: &str = include_str!("popover.html");
 
 struct SharedState {
+    config: Mutex<AppConfig>,
     latest: Mutex<Option<Snapshot>>,
     last_fetch: Mutex<Option<Instant>>,
     is_fetching: AtomicBool,
@@ -44,6 +46,7 @@ struct SharedState {
 impl SharedState {
     fn new() -> Self {
         Self {
+            config: Mutex::new(AppConfig::load()),
             latest: Mutex::new(None),
             last_fetch: Mutex::new(None),
             is_fetching: AtomicBool::new(false),
@@ -148,6 +151,49 @@ define_class!(
                     }
                     self.push_latest_to_webview();
                 }
+                "set_provider_visible" => {
+                    let id = val.get("id").and_then(|v| v.as_str()).unwrap_or("");
+                    let visible = val.get("visible").and_then(|v| v.as_bool()).unwrap_or(true);
+                    let mut newly_enabled = false;
+                    let updated_cfg = {
+                        let mut cfg = self.ivars().shared.config.lock().unwrap();
+                        let was_visible = cfg.is_visible(id);
+                        cfg.set_visible(id, visible);
+                        cfg.save();
+                        if !was_visible && visible {
+                            newly_enabled = true;
+                        }
+                        cfg.clone()
+                    };
+
+                    if let Ok(mut guard) = self.ivars().shared.latest.lock() {
+                        if let Some(snap) = guard.as_mut() {
+                            snap.config = updated_cfg.clone();
+                            snap.providers.retain(|p| updated_cfg.is_visible(&p.id));
+                        }
+                    }
+                    self.push_latest_to_webview();
+
+                    if newly_enabled {
+                        self.trigger_refresh(true);
+                    }
+                }
+                "set_display_mode" => {
+                    if let Some(mode) = val.get("mode").and_then(|v| v.as_str()) {
+                        let normalized = if mode == "used" { "used" } else { "left" };
+                        let updated_cfg = {
+                            let mut cfg = self.ivars().shared.config.lock().unwrap();
+                            cfg.display_mode = normalized.to_string();
+                            cfg.save();
+                            cfg.clone()
+                        };
+                        if let Ok(mut guard) = self.ivars().shared.latest.lock() {
+                            if let Some(snap) = guard.as_mut() {
+                                snap.config = updated_cfg;
+                            }
+                        }
+                    }
+                }
                 "login" => {
                     if let Some(cmd) = val.get("command").and_then(|v| v.as_str()) {
                         open_terminal_login(cmd);
@@ -160,7 +206,7 @@ define_class!(
                 }
                 "resize" => {
                     if let Some(h) = val.get("height").and_then(|v| v.as_f64()) {
-                        let clamped = h.clamp(160.0, 620.0);
+                        let clamped = h.clamp(160.0, 640.0);
                         if let Some(popover) = self.ivars().popover.borrow().as_ref() {
                             popover.setContentSize(NSSize::new(POPOVER_WIDTH, clamped));
                         }
@@ -199,7 +245,6 @@ define_class!(
                 #[allow(deprecated)]
                 app.activateIgnoringOtherApps(true);
 
-                // Refresh if stale on open
                 let is_stale = self
                     .ivars()
                     .shared
@@ -239,7 +284,6 @@ impl AppController {
     }
 
     fn setup_ui(&self, mtm: MainThreadMarker) {
-        // 1. Status bar item
         let status_bar = NSStatusBar::systemStatusBar();
         let status_item = status_bar.statusItemWithLength(NSVariableStatusItemLength);
 
@@ -253,7 +297,6 @@ impl AppController {
             }
         }
 
-        // 2. Popover + frosted NSVisualEffectView + transparent WKWebView
         let frame = NSRect::new(
             NSPoint::new(0.0, 0.0),
             NSSize::new(POPOVER_WIDTH, INITIAL_HEIGHT),
@@ -280,11 +323,9 @@ impl AppController {
         };
         let _ = config;
 
-        // Make WKWebView transparent so native macOS vibrancy shines through
         unsafe {
             let false_num = NSNumber::new_bool(false);
             let _: () = msg_send![&webview, setValue: &*false_num, forKey: ns_string!("drawsBackground")];
-            // Autoresizing width + height (NSViewWidthSizable | NSViewHeightSizable = 2 | 16 = 18)
             let _: () = msg_send![&webview, setAutoresizingMask: 18usize];
         }
 
@@ -305,7 +346,6 @@ impl AppController {
         popover.setAnimates(true);
         popover.setContentViewController(Some(&view_controller));
 
-        // 3. Background auto-refresh timer
         let timer = unsafe {
             NSTimer::scheduledTimerWithTimeInterval_target_selector_userInfo_repeats(
                 AUTO_REFRESH_SECS,
@@ -336,11 +376,18 @@ impl AppController {
             self.eval_js("window.setLoading && window.setLoading(true);");
         }
 
-        // Retain raw pointer to AppController (lives for the entire app lifetime)
         let controller_ptr = (self as *const AppController) as usize;
 
         thread::spawn(move || {
-            let snapshot = providers::fetch_all();
+            let cfg = shared.config.lock().map(|g| g.clone()).unwrap_or_default();
+            let mut snapshot = providers::fetch_all(&cfg);
+
+            // Re-sync with latest config in case user toggled a provider while fetch was in-flight
+            if let Ok(latest_cfg) = shared.config.lock() {
+                snapshot.config = latest_cfg.clone();
+                snapshot.providers.retain(|p| latest_cfg.is_visible(&p.id));
+            }
+
             if let Ok(mut guard) = shared.latest.lock() {
                 *guard = Some(snapshot);
             }
@@ -386,7 +433,6 @@ impl AppController {
 }
 
 fn open_terminal_login(cmd: &str) {
-    // Allowlist only known safe CLI login commands
     let safe_cmd = if cmd.contains("claude") {
         "claude auth login"
     } else if cmd.contains("codex") {
@@ -414,11 +460,9 @@ pub fn run() {
     app.setActivationPolicy(NSApplicationActivationPolicy::Accessory);
 
     let controller = AppController::new(mtm);
-    // Keep controller alive for the lifetime of the NSApplication runloop
     let delegate_proto = objc2::runtime::ProtocolObject::from_ref(&*controller);
     app.setDelegate(Some(delegate_proto));
 
-    // Prevent dropping controller before run() exits
     let _keep_alive = controller;
     app.run();
 }

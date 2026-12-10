@@ -1,10 +1,13 @@
 use serde::Serialize;
 
+use crate::config::AppConfig;
+
 #[derive(Debug, Clone, Serialize)]
 pub struct Snapshot {
     pub updated_at: String,
     pub updated_label: String,
     pub launch_at_login: bool,
+    pub config: AppConfig,
     pub providers: Vec<ProviderReport>,
 }
 

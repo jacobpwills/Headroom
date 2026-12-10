@@ -12,7 +12,14 @@
 
 ---
 
-Click the minimalist **Headroom** mark in your macOS top bar to open a frosted-glass popover showing exact remaining quota percentages, progress bars, and reset countdowns pulled directly from your signed-in local accounts — zero manual setup required.
+Click the minimal **Headroom** icon in your macOS top bar to open a frosted-glass popover showing live telemetry rings, ticked precision progress bars, exact remaining/used percentages, and reset countdowns pulled directly from your signed-in local accounts — zero manual setup required.
+
+## Features
+
+- **Authentic live sync**: Automatically reads existing local sessions for **Antigravity**, **Claude**, and **Codex**.
+- **Built-in Settings (`⚙`)**: Hide any provider you don't subscribe to (persisted in `~/.config/headroom/config.json`) so Headroom neither shows nor polls it.
+- **Left / Used toggle**: Flip instantly between remaining headroom and quota consumed, plus click any top dial to focus a single provider.
+- **Launch at login**: Native macOS `LaunchAgent` toggle right inside Settings.
 
 ## How It Works
 

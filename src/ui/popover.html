@@ -6,40 +6,60 @@
 <title>Headroom</title>
 <style>
   :root {
-    --text-primary: rgba(20, 20, 22, 0.92);
-    --text-secondary: rgba(20, 20, 22, 0.56);
-    --text-tertiary: rgba(20, 20, 22, 0.38);
-    --card-bg: rgba(255, 255, 255, 0.52);
-    --card-border: rgba(0, 0, 0, 0.065);
-    --track-bg: rgba(0, 0, 0, 0.085);
-    --divider: rgba(0, 0, 0, 0.075);
-    --pill-bg: rgba(0, 0, 0, 0.06);
-    --btn-hover: rgba(0, 0, 0, 0.07);
+    --text-primary: rgba(16, 16, 20, 0.92);
+    --text-secondary: rgba(16, 16, 20, 0.56);
+    --text-tertiary: rgba(16, 16, 20, 0.36);
+    --card-bg: rgba(255, 255, 255, 0.58);
+    --card-bg-hover: rgba(255, 255, 255, 0.78);
+    --card-border: rgba(0, 0, 0, 0.07);
+    --card-highlight: rgba(255, 255, 255, 0.85);
+    --track-bg: rgba(0, 0, 0, 0.08);
+    --tick-color: rgba(255, 255, 255, 0.65);
+    --divider: rgba(0, 0, 0, 0.07);
+    --pill-bg: rgba(0, 0, 0, 0.055);
+    --seg-bg: rgba(0, 0, 0, 0.065);
+    --seg-thumb: rgba(255, 255, 255, 0.94);
+    --seg-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    --btn-hover: rgba(0, 0, 0, 0.065);
     --btn-active: rgba(0, 0, 0, 0.12);
-    --accent-btn-bg: rgba(20, 20, 22, 0.88);
-    --accent-btn-text: #ffffff;
-    --bar-high: #28cd41;
-    --bar-mid: #ff9f0a;
-    --bar-low: #ff3b30;
+    --cta-bg: #141418;
+    --cta-text: #ffffff;
+    --switch-off: rgba(0, 0, 0, 0.16);
+    --switch-on: #28cd41;
+    --codex-fg: #10a37f;
+    --codex-badge-bg: rgba(16, 163, 127, 0.12);
+    --claude-fg: #d97757;
+    --claude-badge-bg: rgba(217, 119, 87, 0.13);
+    --agy-badge-bg: rgba(66, 133, 244, 0.11);
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --text-primary: rgba(255, 255, 255, 0.93);
-      --text-secondary: rgba(255, 255, 255, 0.56);
-      --text-tertiary: rgba(255, 255, 255, 0.36);
-      --card-bg: rgba(255, 255, 255, 0.065);
+      --text-primary: rgba(248, 248, 252, 0.94);
+      --text-secondary: rgba(248, 248, 252, 0.56);
+      --text-tertiary: rgba(248, 248, 252, 0.34);
+      --card-bg: rgba(255, 255, 255, 0.055);
+      --card-bg-hover: rgba(255, 255, 255, 0.092);
       --card-border: rgba(255, 255, 255, 0.085);
-      --track-bg: rgba(255, 255, 255, 0.11);
-      --divider: rgba(255, 255, 255, 0.09);
-      --pill-bg: rgba(255, 255, 255, 0.09);
-      --btn-hover: rgba(255, 255, 255, 0.09);
+      --card-highlight: rgba(255, 255, 255, 0.085);
+      --track-bg: rgba(255, 255, 255, 0.10);
+      --tick-color: rgba(0, 0, 0, 0.36);
+      --divider: rgba(255, 255, 255, 0.08);
+      --pill-bg: rgba(255, 255, 255, 0.085);
+      --seg-bg: rgba(255, 255, 255, 0.075);
+      --seg-thumb: rgba(255, 255, 255, 0.16);
+      --seg-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      --btn-hover: rgba(255, 255, 255, 0.08);
       --btn-active: rgba(255, 255, 255, 0.14);
-      --accent-btn-bg: rgba(255, 255, 255, 0.9);
-      --accent-btn-text: #141416;
-      --bar-high: #30d158;
-      --bar-mid: #ffd60a;
-      --bar-low: #ff453a;
+      --cta-bg: rgba(255, 255, 255, 0.92);
+      --cta-text: #121216;
+      --switch-off: rgba(255, 255, 255, 0.18);
+      --switch-on: #30d158;
+      --codex-fg: #34d399;
+      --codex-badge-bg: rgba(52, 211, 153, 0.14);
+      --claude-fg: #e88966;
+      --claude-badge-bg: rgba(232, 137, 102, 0.15);
+      --agy-badge-bg: rgba(94, 168, 255, 0.13);
     }
   }
 
@@ -63,7 +83,7 @@
   }
 
   .app {
-    padding: 13px 13px 11px;
+    padding: 13px 13px 10px;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -75,6 +95,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 0 2px;
+    min-height: 24px;
   }
 
   .brand {
@@ -84,34 +105,56 @@
   }
 
   .brand-icon {
-    width: 15px;
-    height: 15px;
+    width: 16px;
+    height: 16px;
     color: var(--text-primary);
-    opacity: 0.9;
+    flex-shrink: 0;
   }
 
   .brand-name {
     font-size: 13px;
     font-weight: 600;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
   }
 
-  .header-right {
+  .header-controls {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
   }
 
-  .updated {
-    font-size: 11px;
-    color: var(--text-tertiary);
-    font-variant-numeric: tabular-nums;
+  /* Segmented Left/Used toggle */
+  .seg {
+    display: inline-flex;
+    background: var(--seg-bg);
+    border-radius: 7px;
+    padding: 2px;
+    gap: 1px;
+    margin-right: 2px;
+  }
+
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 2.5px 7px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+  }
+
+  .seg-btn.active {
+    background: var(--seg-thumb);
+    color: var(--text-primary);
+    box-shadow: var(--seg-shadow);
   }
 
   .icon-btn {
     width: 24px;
     height: 24px;
-    border-radius: 6px;
+    border-radius: 7px;
     border: none;
     background: transparent;
     color: var(--text-secondary);
@@ -131,6 +174,11 @@
     background: var(--btn-active);
   }
 
+  .icon-btn.active {
+    background: var(--btn-hover);
+    color: var(--text-primary);
+  }
+
   .icon-btn.spinning svg {
     animation: spin 750ms linear infinite;
   }
@@ -140,7 +188,116 @@
     to { transform: rotate(360deg); }
   }
 
-  /* Provider Cards */
+  /* Hero Telemetry Dial Strip */
+  .dials {
+    display: grid;
+    gap: 7px;
+  }
+
+  .dials.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .dials.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .dials.hidden { display: none; }
+
+  .dial-tile {
+    position: relative;
+    background: var(--card-bg);
+    border: 0.5px solid var(--card-border);
+    box-shadow: inset 0 1px 0 var(--card-highlight);
+    border-radius: 12px;
+    padding: 10px 8px 9px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1), opacity 150ms ease;
+  }
+
+  .dial-tile:hover {
+    background: var(--card-bg-hover);
+    transform: translateY(-1px);
+  }
+
+  .dial-tile.selected {
+    border-color: var(--tile-accent, var(--card-border));
+    background: var(--card-bg-hover);
+  }
+
+  .dial-tile.dimmed {
+    opacity: 0.45;
+  }
+
+  .dial-svg-wrap {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dial-svg {
+    width: 48px;
+    height: 48px;
+    transform: rotate(-90deg);
+    overflow: visible;
+  }
+
+  .dial-track {
+    fill: none;
+    stroke: var(--track-bg);
+    stroke-width: 3.6;
+  }
+
+  .dial-arc {
+    fill: none;
+    stroke-width: 3.6;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 450ms cubic-bezier(0.22, 1, 0.36, 1), stroke 220ms ease;
+  }
+
+  .dial-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+  }
+
+  .dial-center.muted {
+    color: var(--text-tertiary);
+  }
+
+  .dial-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4.5px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: -0.01em;
+  }
+
+  .dial-mini-icon {
+    width: 11px;
+    height: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .dial-mini-icon svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  /* Detail Cards */
   .providers {
     display: flex;
     flex-direction: column;
@@ -148,13 +305,37 @@
   }
 
   .card {
+    position: relative;
     background: var(--card-bg);
     border: 0.5px solid var(--card-border);
-    border-radius: 10px;
-    padding: 10px 11px;
+    box-shadow: inset 0 1px 0 var(--card-highlight);
+    border-radius: 12px;
+    padding: 10px 11px 11px;
     display: flex;
     flex-direction: column;
     gap: 8px;
+    overflow: hidden;
+    transition: border-color 160ms ease, opacity 160ms ease;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 16px;
+    right: 16px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-glow, transparent), transparent);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .card.focused {
+    border-color: var(--accent-border, var(--card-border));
+  }
+
+  .card.hidden {
+    display: none;
   }
 
   .card-header {
@@ -166,21 +347,30 @@
   .provider-id {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
   }
 
-  .provider-icon {
-    width: 15px;
-    height: 15px;
+  .provider-badge {
+    width: 22px;
+    height: 22px;
+    border-radius: 6.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--badge-bg, var(--pill-bg));
+    color: var(--badge-fg, var(--text-primary));
     flex-shrink: 0;
-    color: var(--text-primary);
-    opacity: 0.85;
+  }
+
+  .provider-badge svg {
+    width: 13.5px;
+    height: 13.5px;
   }
 
   .provider-name {
     font-size: 12.5px;
     font-weight: 600;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
   }
 
   .plan-pill {
@@ -188,9 +378,8 @@
     font-weight: 500;
     color: var(--text-secondary);
     background: var(--pill-bg);
-    padding: 1.5px 6px;
+    padding: 1.5px 7px;
     border-radius: 999px;
-    letter-spacing: 0.01em;
   }
 
   .groups {
@@ -205,18 +394,23 @@
     gap: 6px;
   }
 
+  .group + .group {
+    padding-top: 7px;
+    border-top: 0.5px solid var(--divider);
+  }
+
   .group-title {
-    font-size: 10.5px;
-    font-weight: 500;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.055em;
     color: var(--text-tertiary);
-    letter-spacing: 0.01em;
-    margin-bottom: -2px;
   }
 
   .window {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 4.5px;
   }
 
   .window-row {
@@ -235,7 +429,7 @@
   .window-meta {
     display: flex;
     align-items: baseline;
-    gap: 6px;
+    gap: 7px;
     font-variant-numeric: tabular-nums;
   }
 
@@ -248,27 +442,58 @@
     font-size: 12px;
     font-weight: 600;
     color: var(--text-primary);
-    min-width: 34px;
+    min-width: 32px;
     text-align: right;
   }
 
+  /* Precision Ticked Meter Track */
   .track {
+    position: relative;
     width: 100%;
-    height: 4.5px;
+    height: 6px;
     border-radius: 999px;
     background: var(--track-bg);
     overflow: hidden;
   }
 
-  .fill {
-    height: 100%;
-    border-radius: 999px;
-    transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
+  .track-ticks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
   }
 
-  .fill.high { background: var(--bar-high); }
-  .fill.mid  { background: var(--bar-mid); }
-  .fill.low  { background: var(--bar-low); }
+  .track-ticks i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--tick-color);
+    opacity: 0.55;
+  }
+
+  .track-ticks i:nth-child(1) { left: 25%; }
+  .track-ticks i:nth-child(2) { left: 50%; }
+  .track-ticks i:nth-child(3) { left: 75%; }
+
+  .fill {
+    position: relative;
+    height: 100%;
+    border-radius: 999px;
+    transition: width 380ms cubic-bezier(0.22, 1, 0.36, 1), background 200ms ease;
+    z-index: 1;
+  }
+
+  .fill::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42));
+  }
 
   /* Auth / Error state */
   .status-box {
@@ -276,40 +501,172 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 2px 0;
+    padding: 1px 0;
+  }
+
+  .status-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #f59e0b;
+    flex-shrink: 0;
   }
 
   .status-msg {
     font-size: 11.5px;
     color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .action-btn {
     border: none;
-    border-radius: 6px;
-    padding: 4px 10px;
+    border-radius: 7px;
+    padding: 4.5px 10px;
     font-size: 11px;
     font-weight: 500;
-    background: var(--accent-btn-bg);
-    color: var(--accent-btn-text);
+    background: var(--cta-bg);
+    color: var(--cta-text);
     cursor: pointer;
     flex-shrink: 0;
-    transition: opacity 120ms ease;
+    transition: opacity 120ms ease, transform 120ms ease;
   }
 
-  .action-btn:hover {
-    opacity: 0.86;
-  }
+  .action-btn:hover { opacity: 0.86; }
+  .action-btn:active { transform: scale(0.97); }
 
   .footer-note {
     font-size: 10.5px;
     color: var(--text-tertiary);
-    padding-top: 2px;
+    padding-top: 1px;
+  }
+
+  /* Empty state when all providers hidden */
+  .empty-state {
+    background: var(--card-bg);
+    border: 0.5px solid var(--card-border);
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .empty-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .empty-sub {
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  /* Settings View */
+  .view.hidden { display: none; }
+
+  .settings-section {
+    background: var(--card-bg);
+    border: 0.5px solid var(--card-border);
+    box-shadow: inset 0 1px 0 var(--card-highlight);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .settings-heading {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.055em;
+    color: var(--text-tertiary);
+    padding: 0 3px 4px;
+  }
+
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 11px;
+    gap: 10px;
+  }
+
+  .setting-row + .setting-row {
+    border-top: 0.5px solid var(--divider);
+  }
+
+  .setting-info {
+    display: flex;
+    align-items: center;
+    gap: 8.5px;
+    min-width: 0;
+  }
+
+  .setting-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .setting-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .setting-sub {
+    font-size: 10.5px;
+    color: var(--text-tertiary);
+  }
+
+  /* Native macOS Toggle Switch */
+  .switch {
+    position: relative;
+    width: 32px;
+    height: 18px;
+    border-radius: 999px;
+    border: none;
+    background: var(--switch-off);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 180ms ease;
+    padding: 0;
+  }
+
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: 0 1px 2.5px rgba(0, 0, 0, 0.25);
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .switch.on {
+    background: var(--switch-on);
+  }
+
+  .switch.on::after {
+    transform: translateX(14px);
   }
 
   /* Loading skeleton */
   .skeleton-bar {
-    height: 4.5px;
+    height: 6px;
     width: 100%;
     border-radius: 999px;
     background: var(--track-bg);
@@ -321,7 +678,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, transparent, rgba(128,128,128,0.22), transparent);
+    background: linear-gradient(90deg, transparent, rgba(128, 128, 128, 0.22), transparent);
     animation: shimmer 1.2s ease-in-out infinite;
   }
 
@@ -335,8 +692,25 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 4px 2px 0;
+    padding: 5px 2px 0;
     border-top: 0.5px solid var(--divider);
+  }
+
+  .footer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5.5px;
+    font-size: 10.5px;
+    color: var(--text-tertiary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .live-dot {
+    width: 5.5px;
+    height: 5.5px;
+    border-radius: 999px;
+    background: #30d158;
+    opacity: 0.85;
   }
 
   .text-btn {
@@ -345,12 +719,9 @@
     color: var(--text-secondary);
     font-size: 11px;
     font-weight: 500;
-    padding: 4px 6px;
+    padding: 3.5px 7px;
     border-radius: 6px;
     cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
     transition: background 120ms ease, color 120ms ease;
   }
 
@@ -358,73 +729,161 @@
     background: var(--btn-hover);
     color: var(--text-primary);
   }
-
-  .dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 999px;
-    background: var(--text-tertiary);
-    transition: background 150ms ease;
-  }
-
-  .dot.on {
-    background: var(--bar-high);
-  }
 </style>
 </head>
 <body>
 <div class="app" id="app">
+  <!-- Header -->
   <div class="header">
-    <div class="brand">
-      <svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <rect x="3" y="3.5" width="18" height="2.6" rx="1.3" />
-        <rect x="5" y="9.5" width="2.8" height="11" rx="1.4" />
-        <rect x="16.2" y="9.5" width="2.8" height="11" rx="1.4" />
-        <rect x="6.4" y="13.7" width="11.2" height="2.6" rx="1.3" />
+    <div class="brand" id="brandHeader">
+      <svg class="brand-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.6" stroke="currentColor" stroke-width="1.95" />
+        <path d="M 6.185 13.0 H 17.815 A 5.9 5.9 0 0 1 6.185 13.0 Z" fill="currentColor" />
       </svg>
-      <span class="brand-name">Headroom</span>
+      <span class="brand-name" id="headerTitle">Headroom</span>
     </div>
-    <div class="header-right">
-      <span class="updated" id="updatedLabel">Syncing…</span>
-      <button class="icon-btn" id="refreshBtn" title="Refresh" aria-label="Refresh">
-        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <div class="header-controls">
+      <div class="seg" id="modeSeg" role="tablist" aria-label="Display mode">
+        <button class="seg-btn active" id="modeLeft" data-mode="left">Left</button>
+        <button class="seg-btn" id="modeUsed" data-mode="used">Used</button>
+      </div>
+      <button class="icon-btn" id="refreshBtn" title="Refresh now" aria-label="Refresh">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
           <path d="M13.5 8a5.5 5.5 0 1 1-1.35-3.6" />
           <path d="M13.5 2.5v2.7h-2.7" />
+        </svg>
+      </button>
+      <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">
+        <svg width="13.5" height="13.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="8" cy="8" r="2.2" />
+          <path d="M13.1 9.8a1.1 1.1 0 0 0 .22 1.21l.04.04a1.33 1.33 0 1 1-1.88 1.88l-.04-.04a1.1 1.1 0 0 0-1.21-.22 1.1 1.1 0 0 0-.67 1.01v.12a1.33 1.33 0 1 1-2.66 0v-.06a1.1 1.1 0 0 0-.72-1.01 1.1 1.1 0 0 0-1.21.22l-.04.04a1.33 1.33 0 1 1-1.88-1.88l.04-.04a1.1 1.1 0 0 0 .22-1.21 1.1 1.1 0 0 0-1.01-.67h-.12a1.33 1.33 0 1 1 0-2.66h.06a1.1 1.1 0 0 0 1.01-.72 1.1 1.1 0 0 0-.22-1.21l-.04-.04a1.33 1.33 0 1 1 1.88-1.88l.04.04a1.1 1.1 0 0 0 1.21.22h.05a1.1 1.1 0 0 0 .67-1.01v-.12a1.33 1.33 0 1 1 2.66 0v.06a1.1 1.1 0 0 0 .67 1.01 1.1 1.1 0 0 0 1.21-.22l.04-.04a1.33 1.33 0 1 1 1.88 1.88l-.04.04a1.1 1.1 0 0 0-.22 1.21v.05a1.1 1.1 0 0 0 1.01.67h.12a1.33 1.33 0 1 1 0 2.66h-.06a1.1 1.1 0 0 0-1.01.67z" />
         </svg>
       </button>
     </div>
   </div>
 
-  <div class="providers" id="providers">
-    <div class="card">
-      <div class="card-header"><span class="provider-name">Antigravity</span></div>
-      <div class="skeleton-bar"></div>
-    </div>
-    <div class="card">
-      <div class="card-header"><span class="provider-name">Claude</span></div>
-      <div class="skeleton-bar"></div>
-    </div>
-    <div class="card">
-      <div class="card-header"><span class="provider-name">Codex</span></div>
-      <div class="skeleton-bar"></div>
+  <!-- Dashboard View -->
+  <div class="view" id="dashboardView">
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div class="dials cols-3" id="dials"></div>
+      <div class="providers" id="providers">
+        <div class="card"><div class="skeleton-bar"></div></div>
+        <div class="card"><div class="skeleton-bar"></div></div>
+        <div class="card"><div class="skeleton-bar"></div></div>
+      </div>
     </div>
   </div>
 
+  <!-- Settings View -->
+  <div class="view hidden" id="settingsView">
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div>
+        <div class="settings-heading">Accounts Shown</div>
+        <div class="settings-section" id="providerToggles"></div>
+      </div>
+
+      <div>
+        <div class="settings-heading">Preferences</div>
+        <div class="settings-section">
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-text">
+                <span class="setting-title">Launch at login</span>
+                <span class="setting-sub">Start Headroom automatically on macOS startup</span>
+              </div>
+            </div>
+            <button class="switch" id="loginSwitch" role="switch" aria-checked="false"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
   <div class="footer">
-    <button class="text-btn" id="loginItemBtn" title="Start Headroom automatically when you log in">
-      <span class="dot" id="loginItemDot"></span>
-      <span>Launch at login</span>
-    </button>
+    <span class="footer-status">
+      <span class="live-dot"></span>
+      <span id="updatedLabel">Syncing…</span>
+    </span>
     <button class="text-btn" id="quitBtn">Quit</button>
   </div>
 </div>
 
 <script>
-  const ICONS = {
-    antigravity: `<svg class="provider-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.4l1.55 4.25L13.8 7.2l-4.25 1.55L8 13l-1.55-4.25L2.2 7.2l4.25-1.55L8 1.4z"/></svg>`,
-    claude: `<svg class="provider-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 2v12M2 8h12M3.76 3.76l8.48 8.48M12.24 3.76l-8.48 8.48"/></svg>`,
-    codex: `<svg class="provider-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 4.5 2 8 5 11.5"/><polyline points="11 4.5 14 8 11 11.5"/><line x1="9" y1="3.5" x2="7" y2="12.5"/></svg>`
+  // Official authentic vector marks for Antigravity, Claude, and Codex (OpenAI)
+  function providerSvg(id, uidSuffix) {
+    if (id === "antigravity") {
+      const u = uidSuffix || "a";
+      return `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="agyBase_${u}" x1="12" y1="3" x2="12" y2="21" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#EA4335"/>
+            <stop offset="50%" stop-color="#3B82F6"/>
+            <stop offset="100%" stop-color="#2F80FF"/>
+          </linearGradient>
+          <radialGradient id="agyLeft_${u}" cx="28%" cy="42%" r="48%">
+            <stop offset="0%" stop-color="#34C759"/>
+            <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="agyTop_${u}" cx="56%" cy="16%" r="54%">
+            <stop offset="0%" stop-color="#FF6D3B"/>
+            <stop offset="46%" stop-color="#FBBC05"/>
+            <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <path d="M12 3.2C9.3 3.2 8.1 6.7 6.8 11.1C5.7 14.9 4.5 17.2 3.4 18.6C2.7 19.4 3.2 20.6 4.3 20.4C6.4 20.0 8.1 17.5 9.3 15.3C10.1 13.8 10.9 12.5 12 12.5C13.1 12.5 13.9 13.8 14.7 15.3C15.9 17.5 17.6 20.0 19.7 20.4C20.8 20.6 21.3 19.4 20.6 18.6C19.5 17.2 18.3 14.9 17.2 11.1C15.9 6.7 14.7 3.2 12 3.2Z" fill="url(#agyBase_${u})"/>
+        <path d="M12 3.2C9.3 3.2 8.1 6.7 6.8 11.1C5.7 14.9 4.5 17.2 3.4 18.6C2.7 19.4 3.2 20.6 4.3 20.4C6.4 20.0 8.1 17.5 9.3 15.3C10.1 13.8 10.9 12.5 12 12.5C13.1 12.5 13.9 13.8 14.7 15.3C15.9 17.5 17.6 20.0 19.7 20.4C20.8 20.6 21.3 19.4 20.6 18.6C19.5 17.2 18.3 14.9 17.2 11.1C15.9 6.7 14.7 3.2 12 3.2Z" fill="url(#agyLeft_${u})"/>
+        <path d="M12 3.2C9.3 3.2 8.1 6.7 6.8 11.1C5.7 14.9 4.5 17.2 3.4 18.6C2.7 19.4 3.2 20.6 4.3 20.4C6.4 20.0 8.1 17.5 9.3 15.3C10.1 13.8 10.9 12.5 12 12.5C13.1 12.5 13.9 13.8 14.7 15.3C15.9 17.5 17.6 20.0 19.7 20.4C20.8 20.6 21.3 19.4 20.6 18.6C19.5 17.2 18.3 14.9 17.2 11.1C15.9 6.7 14.7 3.2 12 3.2Z" fill="url(#agyTop_${u})"/>
+      </svg>`;
+    }
+    if (id === "claude") {
+      return `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="m4.714 15.956l4.718-2.648l.079-.23l-.08-.128h-.23l-.79-.048l-2.695-.073l-2.337-.097l-2.265-.122l-.57-.121l-.535-.704l.055-.353l.48-.321l.685.06l1.518.104l2.277.157l1.651.098l2.447.255h.389l.054-.158l-.133-.097l-.103-.098l-2.356-1.596l-2.55-1.688l-1.336-.972l-.722-.491L2 6.223l-.158-1.008l.656-.722l.88.06l.224.061l.893.686l1.906 1.476l2.49 1.833l.364.304l.146-.104l.018-.072l-.164-.274l-1.354-2.446l-1.445-2.49l-.644-1.032l-.17-.619a3 3 0 0 1-.103-.729L6.287.133L6.7 0l.995.134l.42.364l.619 1.415L9.735 4.14l1.555 3.03l.455.898l.243.832l.09.255h.159V9.01l.127-1.706l.237-2.095l.23-2.695l.08-.76l.376-.91l.747-.492l.583.28l.48.685l-.067.444l-.286 1.851l-.558 2.903l-.365 1.942h.213l.243-.242l.983-1.306l1.652-2.064l.728-.82l.85-.904l.547-.431h1.032l.759 1.129l-.34 1.166l-1.063 1.347l-.88 1.142l-1.263 1.7l-.79 1.36l.074.11l.188-.02l2.853-.606l1.542-.28l1.84-.315l.832.388l.09.395l-.327.807l-1.967.486l-2.307.462l-3.436.813l-.043.03l.049.061l1.548.146l.662.036h1.62l3.018.225l.79.522l.473.638l-.08.485l-1.213.62l-1.64-.389l-3.825-.91l-1.31-.329h-.183v.11l1.093 1.068l2.003 1.81l2.508 2.33l.127.578l-.321.455l-.34-.049l-2.204-1.657l-.85-.747l-1.925-1.62h-.127v.17l.443.649l2.343 3.521l.122 1.08l-.17.353l-.607.213l-.668-.122l-1.372-1.924l-1.415-2.168l-1.141-1.943l-.14.08l-.674 7.254l-.316.37l-.728.28l-.607-.461l-.322-.747l.322-1.476l.388-1.924l.316-1.53l.285-1.9l.17-.632l-.012-.042l-.14.018l-1.432 1.967l-2.18 2.945l-1.724 1.845l-.413.164l-.716-.37l.066-.662l.401-.589l2.386-3.036l1.439-1.882l.929-1.086l-.006-.158h-.055L4.138 18.56l-1.13.146l-.485-.456l.06-.746l.231-.243l1.907-1.312Z"/>
+      </svg>`;
+    }
+    // Codex (OpenAI blossom)
+    return `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/>
+    </svg>`;
+  }
+
+  const THEME = {
+    antigravity: {
+      name: "Antigravity",
+      sub: "Google Antigravity CLI",
+      accent: "#4F9CFF",
+      gradient: "linear-gradient(90deg, #4285F4, #6E8BFF)",
+      badgeBg: "var(--agy-badge-bg)",
+      badgeFg: "#4285F4",
+      glow: "rgba(79, 156, 255, 0.55)",
+      border: "rgba(79, 156, 255, 0.42)"
+    },
+    claude: {
+      name: "Claude",
+      sub: "Claude Code OAuth",
+      accent: "#E58560",
+      gradient: "linear-gradient(90deg, #ED926B, #D97757)",
+      badgeBg: "var(--claude-badge-bg)",
+      badgeFg: "var(--claude-fg)",
+      glow: "rgba(229, 133, 96, 0.55)",
+      border: "rgba(229, 133, 96, 0.42)"
+    },
+    codex: {
+      name: "Codex",
+      sub: "ChatGPT / OpenAI Codex",
+      accent: "#2DD49F",
+      gradient: "linear-gradient(90deg, #38E2B0, #10A37F)",
+      badgeBg: "var(--codex-badge-bg)",
+      badgeFg: "var(--codex-fg)",
+      glow: "rgba(45, 212, 159, 0.55)",
+      border: "rgba(45, 212, 159, 0.42)"
+    }
   };
+
+  let currentSnapshot = null;
+  let displayMode = "left";
+  let selectedProviderId = null;
+  let inSettings = false;
 
   function postAction(payload) {
     try {
@@ -440,40 +899,136 @@
       .replace(/"/g, "&quot;");
   }
 
-  function barTone(remaining) {
-    if (remaining >= 50) return "high";
-    if (remaining >= 20) return "mid";
-    return "low";
+  function barGradient(providerId, remaining) {
+    if (remaining < 15) return "linear-gradient(90deg, #FB7185, #EF4444)";
+    if (remaining < 30) return "linear-gradient(90deg, #FBBF24, #F59E0B)";
+    return (THEME[providerId] && THEME[providerId].gradient) || "linear-gradient(90deg, #38E2B0, #10A37F)";
   }
 
-  function formatPct(val) {
-    const rounded = Math.round(val);
-    return `${rounded}%`;
+  function ringColor(providerId, remaining) {
+    if (remaining < 15) return "#EF4444";
+    if (remaining < 30) return "#F59E0B";
+    return (THEME[providerId] && THEME[providerId].accent) || "#2DD49F";
+  }
+
+  function headlineRemaining(p) {
+    if (p.status !== "ok" || !p.groups || p.groups.length === 0) return null;
+    let minRem = null;
+    for (const g of p.groups) {
+      for (const w of (g.windows || [])) {
+        if (minRem === null || w.remaining_percent < minRem) {
+          minRem = w.remaining_percent;
+        }
+      }
+    }
+    return minRem;
+  }
+
+  function formatResetTooltip(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime()) || d.getTime() <= 0) return "";
+    return "Resets " + d.toLocaleString(undefined, {
+      weekday: "short",
+      hour: "numeric",
+      minute: "2-digit"
+    });
+  }
+
+  function formatLiveCountdown(w) {
+    if (!w.reset_at_iso) return w.reset_label || "";
+    const d = new Date(w.reset_at_iso);
+    if (Number.isNaN(d.getTime()) || d.getTime() <= 0) return w.reset_label || "";
+    const secs = Math.floor((d.getTime() - Date.now()) / 1000);
+    if (secs <= 0) return w.remaining_percent >= 99.95 ? "Ready" : "Resetting";
+    if (secs < 60) return "Resets <1m";
+    const days = Math.floor(secs / 86400);
+    const hrs = Math.floor((secs % 86400) / 3600);
+    const mins = Math.floor((secs % 3600) / 60);
+    if (days > 0) return hrs > 0 ? `Resets ${days}d ${hrs}h` : `Resets ${days}d`;
+    if (hrs > 0) return mins > 0 ? `Resets ${hrs}h ${mins}m` : `Resets ${hrs}h`;
+    return `Resets ${mins}m`;
+  }
+
+  function renderDial(p) {
+    const theme = THEME[p.id] || THEME.codex;
+    const rem = headlineRemaining(p);
+    const radius = 19;
+    const circ = 2 * Math.PI * radius;
+
+    const isSelected = selectedProviderId === p.id;
+    const isDimmed = selectedProviderId !== null && !isSelected;
+
+    let arcHtml = "";
+    let centerHtml = "";
+
+    if (rem !== null) {
+      const value = displayMode === "left" ? rem : (100 - rem);
+      const clamped = Math.max(0, Math.min(100, value));
+      const offset = circ * (1 - clamped / 100);
+      const stroke = ringColor(p.id, rem);
+      arcHtml = `<circle class="dial-arc" cx="24" cy="24" r="${radius}" stroke="${stroke}" stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}" style="filter: drop-shadow(0 0 3px ${stroke}55);" />`;
+      centerHtml = `<div class="dial-center">${Math.round(clamped)}%</div>`;
+    } else if (p.status === "auth_required") {
+      centerHtml = `
+        <div class="dial-center muted" title="Sign in required">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="7" width="9" height="6.5" rx="1.8"/>
+            <path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/>
+          </svg>
+        </div>`;
+    } else {
+      centerHtml = `<div class="dial-center muted">—</div>`;
+    }
+
+    return `
+      <button class="dial-tile ${isSelected ? "selected" : ""} ${isDimmed ? "dimmed" : ""}" data-select="${escapeHtml(p.id)}" style="--tile-accent: ${theme.border};" title="Focus ${escapeHtml(p.name)}">
+        <div class="dial-svg-wrap">
+          <svg class="dial-svg" viewBox="0 0 48 48">
+            <circle class="dial-track" cx="24" cy="24" r="${radius}" />
+            ${arcHtml}
+          </svg>
+          ${centerHtml}
+        </div>
+        <span class="dial-label">
+          <span class="dial-mini-icon" style="color:${theme.badgeFg}">${providerSvg(p.id, "dial_" + p.id)}</span>
+          <span>${escapeHtml(p.name)}</span>
+        </span>
+      </button>
+    `;
   }
 
   function renderProvider(p) {
-    const icon = ICONS[p.id] || "";
+    const theme = THEME[p.id] || THEME.codex;
     const planHtml = p.plan ? `<span class="plan-pill">${escapeHtml(p.plan)}</span>` : "";
+    const hidden = selectedProviderId !== null && selectedProviderId !== p.id;
+    const focused = selectedProviderId === p.id;
 
     let bodyHtml = "";
     if (p.status === "ok" && p.groups && p.groups.length > 0) {
       const groupsHtml = p.groups.map(g => {
-        const titleHtml = g.title ? `<div class="group-title">${escapeHtml(g.title)}</div>` : "";
+        const titleHtml = g.title ? `<span class="group-title">${escapeHtml(g.title)}</span>` : "";
         const windowsHtml = g.windows.map(w => {
           const rem = Math.max(0, Math.min(100, w.remaining_percent));
-          const tone = barTone(rem);
-          const resetHtml = w.reset_label ? `<span class="reset-text">${escapeHtml(w.reset_label)}</span>` : "";
+          const displayVal = displayMode === "left" ? rem : (100 - rem);
+          const grad = barGradient(p.id, rem);
+          const resetText = formatLiveCountdown(w);
+          const tip = formatResetTooltip(w.reset_at_iso);
+          const resetHtml = resetText
+            ? `<span class="reset-text" title="${escapeHtml(tip)}">${escapeHtml(resetText)}</span>`
+            : "";
           return `
             <div class="window">
               <div class="window-row">
                 <span class="window-label">${escapeHtml(w.label)}</span>
                 <span class="window-meta">
                   ${resetHtml}
-                  <span class="pct">${formatPct(rem)}</span>
+                  <span class="pct">${Math.round(displayVal)}%</span>
                 </span>
               </div>
               <div class="track">
-                <div class="fill ${tone}" style="width: ${rem.toFixed(1)}%"></div>
+                <div class="track-ticks"><i></i><i></i><i></i></div>
+                <div class="fill" style="width: ${displayVal.toFixed(1)}%; background: ${grad};"></div>
               </div>
             </div>
           `;
@@ -486,11 +1041,14 @@
     } else {
       const msg = p.status_message || (p.status === "auth_required" ? "Sign in required" : "Unavailable");
       const btnHtml = p.login_command
-        ? `<button class="action-btn" data-login="${escapeHtml(p.login_command)}">Sign in</button>`
+        ? `<button class="action-btn" data-login="${escapeHtml(p.login_command)}">Sign in →</button>`
         : "";
       bodyHtml = `
         <div class="status-box">
-          <span class="status-msg">${escapeHtml(msg)}</span>
+          <div class="status-left">
+            <span class="status-dot"></span>
+            <span class="status-msg">${escapeHtml(msg)}</span>
+          </div>
           ${btnHtml}
         </div>
       `;
@@ -499,10 +1057,10 @@
     const noteHtml = p.footer_note ? `<div class="footer-note">${escapeHtml(p.footer_note)}</div>` : "";
 
     return `
-      <div class="card">
+      <div class="card ${hidden ? "hidden" : ""} ${focused ? "focused" : ""}" style="--accent-glow: ${theme.glow}; --accent-border: ${theme.border}; --badge-bg: ${theme.badgeBg}; --badge-fg: ${theme.badgeFg};">
         <div class="card-header">
           <div class="provider-id">
-            ${icon}
+            <span class="provider-badge">${providerSvg(p.id, "card_" + p.id)}</span>
             <span class="provider-name">${escapeHtml(p.name)}</span>
           </div>
           ${planHtml}
@@ -511,6 +1069,52 @@
         ${noteHtml}
       </div>
     `;
+  }
+
+  function renderSettings() {
+    const cfg = (currentSnapshot && currentSnapshot.config) || {
+      show_antigravity: true,
+      show_claude: true,
+      show_codex: true
+    };
+    const items = [
+      { id: "antigravity", on: cfg.show_antigravity },
+      { id: "claude", on: cfg.show_claude },
+      { id: "codex", on: cfg.show_codex }
+    ];
+
+    const listEl = document.getElementById("providerToggles");
+    listEl.innerHTML = items.map(item => {
+      const t = THEME[item.id];
+      return `
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="provider-badge" style="--badge-bg: ${t.badgeBg}; --badge-fg: ${t.badgeFg};">${providerSvg(item.id, "set_" + item.id)}</span>
+            <div class="setting-text">
+              <span class="setting-title">${escapeHtml(t.name)}</span>
+              <span class="setting-sub">${escapeHtml(t.sub)}</span>
+            </div>
+          </div>
+          <button class="switch ${item.on ? "on" : ""}" data-toggle-provider="${item.id}" data-visible="${item.on ? "1" : "0"}" role="switch" aria-checked="${item.on ? "true" : "false"}"></button>
+        </div>
+      `;
+    }).join("");
+
+    listEl.querySelectorAll("[data-toggle-provider]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-toggle-provider");
+        const nextVisible = btn.getAttribute("data-visible") !== "1";
+        if (!nextVisible && selectedProviderId === id) {
+          selectedProviderId = null;
+        }
+        postAction({ action: "set_provider_visible", id, visible: nextVisible });
+      });
+    });
+
+    const loginSwitch = document.getElementById("loginSwitch");
+    const loginOn = Boolean(currentSnapshot && currentSnapshot.launch_at_login);
+    loginSwitch.classList.toggle("on", loginOn);
+    loginSwitch.setAttribute("aria-checked", loginOn ? "true" : "false");
   }
 
   function notifyHeight() {
@@ -522,43 +1126,107 @@
     });
   }
 
-  window.setLoading = function(loading) {
-    const btn = document.getElementById("refreshBtn");
-    if (loading) {
-      btn.classList.add("spinning");
-    } else {
-      btn.classList.remove("spinning");
+  function setView(settingsOpen) {
+    inSettings = settingsOpen;
+    document.getElementById("dashboardView").classList.toggle("hidden", inSettings);
+    document.getElementById("settingsView").classList.toggle("hidden", !inSettings);
+    document.getElementById("modeSeg").style.display = inSettings ? "none" : "inline-flex";
+    document.getElementById("refreshBtn").style.display = inSettings ? "none" : "inline-flex";
+    document.getElementById("settingsBtn").classList.toggle("active", inSettings);
+    document.getElementById("headerTitle").textContent = inSettings ? "Settings" : "Headroom";
+    if (inSettings) renderSettings();
+    notifyHeight();
+  }
+
+  function render() {
+    if (!currentSnapshot) return;
+    const providers = currentSnapshot.providers || [];
+    if (selectedProviderId && !providers.some(p => p.id === selectedProviderId)) {
+      selectedProviderId = null;
     }
+
+    document.getElementById("updatedLabel").textContent = currentSnapshot.updated_label
+      ? `Updated ${currentSnapshot.updated_label}`
+      : "";
+
+    document.querySelectorAll(".seg-btn").forEach(b => {
+      b.classList.toggle("active", b.getAttribute("data-mode") === displayMode);
+    });
+
+    const dialsEl = document.getElementById("dials");
+    if (providers.length >= 2) {
+      dialsEl.className = `dials cols-${providers.length === 2 ? 2 : 3}`;
+      dialsEl.innerHTML = providers.map(renderDial).join("");
+      dialsEl.querySelectorAll("[data-select]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-select");
+          selectedProviderId = (selectedProviderId === id) ? null : id;
+          render();
+        });
+      });
+    } else {
+      dialsEl.className = "dials hidden";
+      dialsEl.innerHTML = "";
+    }
+
+    const container = document.getElementById("providers");
+    if (providers.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-title">All accounts hidden</div>
+          <div class="empty-sub">Enable Antigravity, Claude, or Codex in Settings to track usage.</div>
+          <button class="action-btn" id="openSettingsEmpty">Open Settings</button>
+        </div>
+      `;
+      document.getElementById("openSettingsEmpty").addEventListener("click", () => setView(true));
+    } else {
+      container.innerHTML = providers.map(renderProvider).join("");
+      container.querySelectorAll("[data-login]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          postAction({ action: "login", command: btn.getAttribute("data-login") });
+        });
+      });
+    }
+
+    if (inSettings) {
+      renderSettings();
+    }
+
+    notifyHeight();
+  }
+
+  window.setLoading = function(loading) {
+    document.getElementById("refreshBtn").classList.toggle("spinning", Boolean(loading));
   };
 
   window.renderSnapshot = function(snapshot) {
     window.setLoading(false);
-    document.getElementById("updatedLabel").textContent = snapshot.updated_label || "";
-    const container = document.getElementById("providers");
-    container.innerHTML = (snapshot.providers || []).map(renderProvider).join("");
-
-    const dot = document.getElementById("loginItemDot");
-    if (snapshot.launch_at_login) {
-      dot.classList.add("on");
-    } else {
-      dot.classList.remove("on");
+    const firstLoad = currentSnapshot === null;
+    currentSnapshot = snapshot;
+    if (firstLoad && snapshot.config && snapshot.config.display_mode) {
+      displayMode = snapshot.config.display_mode === "used" ? "used" : "left";
     }
-
-    container.querySelectorAll("[data-login]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        postAction({ action: "login", command: btn.getAttribute("data-login") });
-      });
-    });
-
-    notifyHeight();
+    render();
   };
+
+  document.querySelectorAll(".seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      displayMode = btn.getAttribute("data-mode");
+      postAction({ action: "set_display_mode", mode: displayMode });
+      render();
+    });
+  });
 
   document.getElementById("refreshBtn").addEventListener("click", () => {
     window.setLoading(true);
     postAction({ action: "refresh" });
   });
 
-  document.getElementById("loginItemBtn").addEventListener("click", () => {
+  document.getElementById("settingsBtn").addEventListener("click", () => {
+    setView(!inSettings);
+  });
+
+  document.getElementById("loginSwitch").addEventListener("click", () => {
     postAction({ action: "toggle_login_item" });
   });
 
@@ -568,9 +1236,20 @@
 
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      postAction({ action: "close" });
+      if (inSettings) {
+        setView(false);
+      } else if (selectedProviderId !== null) {
+        selectedProviderId = null;
+        render();
+      } else {
+        postAction({ action: "close" });
+      }
     }
   });
+
+  setInterval(() => {
+    if (currentSnapshot && !inSettings) render();
+  }, 30000);
 
   notifyHeight();
 </script>

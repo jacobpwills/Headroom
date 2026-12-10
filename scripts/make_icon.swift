@@ -25,38 +25,65 @@ NSGraphicsContext.saveGraphicsState()
 let ctx = NSGraphicsContext(bitmapImageRep: rep)!
 NSGraphicsContext.current = ctx
 
-// macOS squircle background with obsidian gradient
+// macOS squircle with deep obsidian radial-feel gradient
 let inset: CGFloat = 92
 let bgRect = NSRect(x: inset, y: inset, width: size.width - inset * 2, height: size.height - inset * 2)
 let bgPath = NSBezierPath(roundedRect: bgRect, xRadius: 196, yRadius: 196)
 
-let grad = NSGradient(colors: [
-    NSColor(calibratedRed: 0.14, green: 0.145, blue: 0.17, alpha: 1.0),
-    NSColor(calibratedRed: 0.055, green: 0.06, blue: 0.075, alpha: 1.0)
+let bgGrad = NSGradient(colors: [
+    NSColor(calibratedRed: 0.13, green: 0.14, blue: 0.17, alpha: 1.0),
+    NSColor(calibratedRed: 0.05, green: 0.055, blue: 0.07, alpha: 1.0)
 ])!
-grad.draw(in: bgPath, angle: -90)
+bgGrad.draw(in: bgPath, angle: -90)
 
-// Subtle rim highlight
-NSColor(calibratedWhite: 1.0, alpha: 0.14).setStroke()
+// Subtle soft ambient glow behind the lower horizon fill
+NSGraphicsContext.saveGraphicsState()
+bgPath.addClip()
+let glowGrad = NSGradient(colors: [
+    NSColor(calibratedRed: 0.22, green: 0.88, blue: 0.62, alpha: 0.16),
+    NSColor(calibratedRed: 0.22, green: 0.88, blue: 0.62, alpha: 0.0)
+])!
+glowGrad.draw(fromCenter: NSPoint(x: 512, y: 390), radius: 0, toCenter: NSPoint(x: 512, y: 390), radius: 340, options: [])
+NSGraphicsContext.restoreGraphicsState()
+
+// Hairline outer rim highlight
+NSColor(calibratedWhite: 1.0, alpha: 0.13).setStroke()
 bgPath.lineWidth = 4
 bgPath.stroke()
 
-// Headroom floating ceiling bar (crisp off-white)
-NSColor(calibratedWhite: 0.96, alpha: 1.0).setFill()
-let ceiling = NSRect(x: 244, y: 710, width: 536, height: 68)
-NSBezierPath(roundedRect: ceiling, xRadius: 34, yRadius: 34).fill()
+// Precision outer ring (the Headroom vessel)
+let center = NSPoint(x: 512, y: 512)
+let outerRadius: CGFloat = 258
+let ringRect = NSRect(
+    x: center.x - outerRadius,
+    y: center.y - outerRadius,
+    width: outerRadius * 2,
+    height: outerRadius * 2
+)
+let ringPath = NSBezierPath(ovalIn: ringRect)
+NSColor(calibratedWhite: 0.96, alpha: 0.96).setStroke()
+ringPath.lineWidth = 54
+ringPath.stroke()
 
-// Crossbar drawn underneath the pillars so the vertical pillars cap it cleanly
-NSColor(calibratedRed: 0.19, green: 0.82, blue: 0.35, alpha: 1.0).setFill()
-let crossbar = NSRect(x: 344, y: 382, width: 336, height: 68)
-NSBezierPath(roundedRect: crossbar, xRadius: 34, yRadius: 34).fill()
+// Inset lower horizon fill (leaving crisp open headroom above)
+let innerRadius: CGFloat = 178
+let horizonY: CGFloat = center.y - 30 // ~42% filled, ~58% open headroom
+let dy = center.y - horizonY
+let dx = sqrt(innerRadius * innerRadius - dy * dy)
+let startAngle = -atan2(dy, dx) * 180.0 / .pi          // right edge
+let endAngle = -(180.0 - atan2(dy, dx) * 180.0 / .pi)  // left edge
 
-// Minimal geometric H pillars beneath the ceiling gap
-NSColor(calibratedWhite: 0.96, alpha: 1.0).setFill()
-let leftPillar = NSRect(x: 304, y: 246, width: 82, height: 340)
-let rightPillar = NSRect(x: 638, y: 246, width: 82, height: 340)
-NSBezierPath(roundedRect: leftPillar, xRadius: 41, yRadius: 41).fill()
-NSBezierPath(roundedRect: rightPillar, xRadius: 41, yRadius: 41).fill()
+let fillPath = NSBezierPath()
+fillPath.move(to: NSPoint(x: center.x - dx, y: horizonY))
+fillPath.line(to: NSPoint(x: center.x + dx, y: horizonY))
+fillPath.appendArc(withCenter: center, radius: innerRadius, startAngle: startAngle, endAngle: endAngle, clockwise: true)
+fillPath.close()
+
+let fillGrad = NSGradient(colors: [
+    NSColor(calibratedRed: 0.28, green: 0.91, blue: 0.72, alpha: 1.0),
+    NSColor(calibratedRed: 0.15, green: 0.79, blue: 0.36, alpha: 1.0)
+])!
+fillGrad.draw(in: fillPath, angle: -90)
 
 NSGraphicsContext.restoreGraphicsState()
 
