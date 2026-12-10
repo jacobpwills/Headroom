@@ -11,7 +11,7 @@
     --text-tertiary: rgba(16, 16, 20, 0.36);
     --card-bg: rgba(255, 255, 255, 0.58);
     --card-bg-hover: rgba(255, 255, 255, 0.78);
-    --card-border: rgba(0, 0, 0, 0.07);
+    --card-border: rgba(0, 0, 0, 0.068);
     --card-highlight: rgba(255, 255, 255, 0.85);
     --track-bg: rgba(0, 0, 0, 0.08);
     --tick-color: rgba(255, 255, 255, 0.65);
@@ -39,7 +39,7 @@
       --text-secondary: rgba(248, 248, 252, 0.56);
       --text-tertiary: rgba(248, 248, 252, 0.34);
       --card-bg: rgba(255, 255, 255, 0.055);
-      --card-bg-hover: rgba(255, 255, 255, 0.092);
+      --card-bg-hover: rgba(255, 255, 255, 0.09);
       --card-border: rgba(255, 255, 255, 0.085);
       --card-highlight: rgba(255, 255, 255, 0.085);
       --track-bg: rgba(255, 255, 255, 0.10);
@@ -83,10 +83,10 @@
   }
 
   .app {
-    padding: 13px 13px 10px;
+    padding: 12px 12px 9px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 9px;
   }
 
   /* Header */
@@ -105,8 +105,8 @@
   }
 
   .brand-icon {
-    width: 16px;
-    height: 16px;
+    width: 15.5px;
+    height: 15.5px;
     color: var(--text-primary);
     flex-shrink: 0;
   }
@@ -120,17 +120,16 @@
   .header-controls {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
   }
 
-  /* Segmented Left/Used toggle */
   .seg {
     display: inline-flex;
     background: var(--seg-bg);
     border-radius: 7px;
     padding: 2px;
     gap: 1px;
-    margin-right: 2px;
+    margin-right: 3px;
   }
 
   .seg-btn {
@@ -139,7 +138,7 @@
     color: var(--text-secondary);
     font-size: 10.5px;
     font-weight: 500;
-    padding: 2.5px 7px;
+    padding: 2px 6.5px;
     border-radius: 5px;
     cursor: pointer;
     transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
@@ -165,143 +164,21 @@
     transition: background 120ms ease, color 120ms ease;
   }
 
-  .icon-btn:hover {
-    background: var(--btn-hover);
-    color: var(--text-primary);
-  }
-
-  .icon-btn:active {
-    background: var(--btn-active);
-  }
-
-  .icon-btn.active {
-    background: var(--btn-hover);
-    color: var(--text-primary);
-  }
-
-  .icon-btn.spinning svg {
-    animation: spin 750ms linear infinite;
-  }
+  .icon-btn:hover { background: var(--btn-hover); color: var(--text-primary); }
+  .icon-btn:active { background: var(--btn-active); }
+  .icon-btn.active { background: var(--btn-hover); color: var(--text-primary); }
+  .icon-btn.spinning svg { animation: spin 750ms linear infinite; }
 
   @keyframes spin {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
   }
 
-  /* Hero Telemetry Dial Strip */
-  .dials {
-    display: grid;
-    gap: 7px;
-  }
-
-  .dials.cols-3 { grid-template-columns: repeat(3, 1fr); }
-  .dials.cols-2 { grid-template-columns: repeat(2, 1fr); }
-  .dials.hidden { display: none; }
-
-  .dial-tile {
-    position: relative;
-    background: var(--card-bg);
-    border: 0.5px solid var(--card-border);
-    box-shadow: inset 0 1px 0 var(--card-highlight);
-    border-radius: 12px;
-    padding: 10px 8px 9px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    transition: background 150ms ease, border-color 150ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1), opacity 150ms ease;
-  }
-
-  .dial-tile:hover {
-    background: var(--card-bg-hover);
-    transform: translateY(-1px);
-  }
-
-  .dial-tile.selected {
-    border-color: var(--tile-accent, var(--card-border));
-    background: var(--card-bg-hover);
-  }
-
-  .dial-tile.dimmed {
-    opacity: 0.45;
-  }
-
-  .dial-svg-wrap {
-    position: relative;
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .dial-svg {
-    width: 48px;
-    height: 48px;
-    transform: rotate(-90deg);
-    overflow: visible;
-  }
-
-  .dial-track {
-    fill: none;
-    stroke: var(--track-bg);
-    stroke-width: 3.6;
-  }
-
-  .dial-arc {
-    fill: none;
-    stroke-width: 3.6;
-    stroke-linecap: round;
-    transition: stroke-dashoffset 450ms cubic-bezier(0.22, 1, 0.36, 1), stroke 220ms ease;
-  }
-
-  .dial-center {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
-    color: var(--text-primary);
-  }
-
-  .dial-center.muted {
-    color: var(--text-tertiary);
-  }
-
-  .dial-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 4.5px;
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--text-secondary);
-    letter-spacing: -0.01em;
-  }
-
-  .dial-mini-icon {
-    width: 11px;
-    height: 11px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .dial-mini-icon svg {
-    width: 11px;
-    height: 11px;
-  }
-
-  /* Detail Cards */
+  /* Compact Provider Accordion Cards */
   .providers {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
   }
 
   .card {
@@ -310,12 +187,8 @@
     border: 0.5px solid var(--card-border);
     box-shadow: inset 0 1px 0 var(--card-highlight);
     border-radius: 12px;
-    padding: 10px 11px 11px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
     overflow: hidden;
-    transition: border-color 160ms ease, opacity 160ms ease;
+    transition: background 140ms ease, border-color 160ms ease;
   }
 
   .card::before {
@@ -326,34 +199,58 @@
     right: 16px;
     height: 1px;
     background: linear-gradient(90deg, transparent, var(--accent-glow, transparent), transparent);
-    opacity: 0.7;
+    opacity: 0;
+    transition: opacity 200ms ease;
     pointer-events: none;
   }
 
-  .card.focused {
+  .card.expanded::before {
+    opacity: 0.75;
+  }
+
+  .card.expanded {
     border-color: var(--accent-border, var(--card-border));
   }
 
-  .card.hidden {
-    display: none;
-  }
-
-  .card-header {
+  .card-summary {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    padding: 9px 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    transition: background 120ms ease;
   }
 
-  .provider-id {
+  .card-summary:hover {
+    background: var(--card-bg-hover);
+  }
+
+  .card-summary.static {
+    cursor: default;
+  }
+
+  .card-summary.static:hover {
+    background: transparent;
+  }
+
+  .summary-left {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
+    min-width: 0;
   }
 
   .provider-badge {
-    width: 22px;
-    height: 22px;
-    border-radius: 6.5px;
+    width: 26px;
+    height: 26px;
+    border-radius: 7.5px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -363,8 +260,21 @@
   }
 
   .provider-badge svg {
-    width: 13.5px;
-    height: 13.5px;
+    width: 15px;
+    height: 15px;
+  }
+
+  .provider-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5px;
+    min-width: 0;
+  }
+
+  .provider-title-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
 
   .provider-name {
@@ -374,18 +284,96 @@
   }
 
   .plan-pill {
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 500;
     color: var(--text-secondary);
     background: var(--pill-bg);
-    padding: 1.5px 7px;
+    padding: 1px 6px;
     border-radius: 999px;
   }
 
-  .groups {
+  .provider-sub {
+    font-size: 10.5px;
+    color: var(--text-tertiary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .summary-right {
     display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+
+  /* Compact Ring Gauge */
+  .mini-ring {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mini-ring svg {
+    width: 34px;
+    height: 34px;
+    transform: rotate(-90deg);
+    overflow: visible;
+  }
+
+  .ring-track {
+    fill: none;
+    stroke: var(--track-bg);
+    stroke-width: 3;
+  }
+
+  .ring-arc {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 380ms cubic-bezier(0.22, 1, 0.36, 1), stroke 200ms ease;
+  }
+
+  .ring-val {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+  }
+
+  .chevron {
+    width: 12px;
+    height: 12px;
+    color: var(--text-tertiary);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms ease;
+  }
+
+  .card.expanded .chevron {
+    transform: rotate(90deg);
+    color: var(--text-secondary);
+  }
+
+  /* Expanded Full View */
+  .card-details {
+    display: none;
+    padding: 9px 11px 11px;
+    border-top: 0.5px solid var(--divider);
     flex-direction: column;
     gap: 8px;
+  }
+
+  .card.expanded .card-details {
+    display: flex;
   }
 
   .group {
@@ -400,7 +388,7 @@
   }
 
   .group-title {
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.055em;
@@ -439,18 +427,17 @@
   }
 
   .pct {
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
     color: var(--text-primary);
-    min-width: 32px;
+    min-width: 30px;
     text-align: right;
   }
 
-  /* Precision Ticked Meter Track */
   .track {
     position: relative;
     width: 100%;
-    height: 6px;
+    height: 5.5px;
     border-radius: 999px;
     background: var(--track-bg);
     overflow: hidden;
@@ -480,7 +467,7 @@
     position: relative;
     height: 100%;
     border-radius: 999px;
-    transition: width 380ms cubic-bezier(0.22, 1, 0.36, 1), background 200ms ease;
+    transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1), background 200ms ease;
     z-index: 1;
   }
 
@@ -493,38 +480,6 @@
     width: 8px;
     border-radius: 999px;
     background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42));
-  }
-
-  /* Auth / Error state */
-  .status-box {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 1px 0;
-  }
-
-  .status-left {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    min-width: 0;
-  }
-
-  .status-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 999px;
-    background: #f59e0b;
-    flex-shrink: 0;
-  }
-
-  .status-msg {
-    font-size: 11.5px;
-    color: var(--text-secondary);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .action-btn {
@@ -546,32 +501,23 @@
   .footer-note {
     font-size: 10.5px;
     color: var(--text-tertiary);
-    padding-top: 1px;
   }
 
-  /* Empty state when all providers hidden */
+  /* Empty state */
   .empty-state {
     background: var(--card-bg);
     border: 0.5px solid var(--card-border);
     border-radius: 12px;
-    padding: 18px 14px;
+    padding: 16px 14px;
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
   }
 
-  .empty-title {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--text-primary);
-  }
-
-  .empty-sub {
-    font-size: 11px;
-    color: var(--text-secondary);
-  }
+  .empty-title { font-size: 12.5px; font-weight: 600; }
+  .empty-sub { font-size: 11px; color: var(--text-secondary); }
 
   /* Settings View */
   .view.hidden { display: none; }
@@ -585,7 +531,7 @@
   }
 
   .settings-heading {
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.055em;
@@ -597,7 +543,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 9px 11px;
+    padding: 8.5px 10px;
     gap: 10px;
   }
 
@@ -618,18 +564,9 @@
     gap: 1px;
   }
 
-  .setting-title {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-primary);
-  }
+  .setting-title { font-size: 12px; font-weight: 500; }
+  .setting-sub { font-size: 10.5px; color: var(--text-tertiary); }
 
-  .setting-sub {
-    font-size: 10.5px;
-    color: var(--text-tertiary);
-  }
-
-  /* Native macOS Toggle Switch */
   .switch {
     position: relative;
     width: 32px;
@@ -656,29 +593,24 @@
     transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .switch.on {
-    background: var(--switch-on);
-  }
+  .switch.on { background: var(--switch-on); }
+  .switch.on::after { transform: translateX(14px); }
 
-  .switch.on::after {
-    transform: translateX(14px);
-  }
-
-  /* Loading skeleton */
-  .skeleton-bar {
-    height: 6px;
-    width: 100%;
-    border-radius: 999px;
-    background: var(--track-bg);
+  /* Skeleton */
+  .skeleton-row {
+    height: 44px;
+    border-radius: 12px;
+    background: var(--card-bg);
+    border: 0.5px solid var(--card-border);
     overflow: hidden;
     position: relative;
   }
 
-  .skeleton-bar::after {
+  .skeleton-row::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, transparent, rgba(128, 128, 128, 0.22), transparent);
+    background: linear-gradient(90deg, transparent, rgba(128, 128, 128, 0.14), transparent);
     animation: shimmer 1.2s ease-in-out infinite;
   }
 
@@ -692,7 +624,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 5px 2px 0;
+    padding: 4px 2px 0;
     border-top: 0.5px solid var(--divider);
   }
 
@@ -719,23 +651,20 @@
     color: var(--text-secondary);
     font-size: 11px;
     font-weight: 500;
-    padding: 3.5px 7px;
+    padding: 3px 7px;
     border-radius: 6px;
     cursor: pointer;
     transition: background 120ms ease, color 120ms ease;
   }
 
-  .text-btn:hover {
-    background: var(--btn-hover);
-    color: var(--text-primary);
-  }
+  .text-btn:hover { background: var(--btn-hover); color: var(--text-primary); }
 </style>
 </head>
 <body>
 <div class="app" id="app">
   <!-- Header -->
   <div class="header">
-    <div class="brand" id="brandHeader">
+    <div class="brand">
       <svg class="brand-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <circle cx="12" cy="12" r="8.6" stroke="currentColor" stroke-width="1.95" />
         <path d="M 6.185 13.0 H 17.815 A 5.9 5.9 0 0 1 6.185 13.0 Z" fill="currentColor" />
@@ -762,15 +691,12 @@
     </div>
   </div>
 
-  <!-- Dashboard View -->
+  <!-- Dashboard View (minimal summary rows by default; click any row to expand full breakdown) -->
   <div class="view" id="dashboardView">
-    <div style="display:flex; flex-direction:column; gap:10px;">
-      <div class="dials cols-3" id="dials"></div>
-      <div class="providers" id="providers">
-        <div class="card"><div class="skeleton-bar"></div></div>
-        <div class="card"><div class="skeleton-bar"></div></div>
-        <div class="card"><div class="skeleton-bar"></div></div>
-      </div>
+    <div class="providers" id="providers">
+      <div class="skeleton-row"></div>
+      <div class="skeleton-row"></div>
+      <div class="skeleton-row"></div>
     </div>
   </div>
 
@@ -789,7 +715,7 @@
             <div class="setting-info">
               <div class="setting-text">
                 <span class="setting-title">Launch at login</span>
-                <span class="setting-sub">Start Headroom automatically on macOS startup</span>
+                <span class="setting-sub">Start automatically on macOS startup</span>
               </div>
             </div>
             <button class="switch" id="loginSwitch" role="switch" aria-checked="false"></button>
@@ -810,7 +736,6 @@
 </div>
 
 <script>
-  // Official authentic vector marks for Antigravity, Claude, and Codex (OpenAI)
   function providerSvg(id, uidSuffix) {
     if (id === "antigravity") {
       const u = uidSuffix || "a";
@@ -841,7 +766,6 @@
         <path d="m4.714 15.956l4.718-2.648l.079-.23l-.08-.128h-.23l-.79-.048l-2.695-.073l-2.337-.097l-2.265-.122l-.57-.121l-.535-.704l.055-.353l.48-.321l.685.06l1.518.104l2.277.157l1.651.098l2.447.255h.389l.054-.158l-.133-.097l-.103-.098l-2.356-1.596l-2.55-1.688l-1.336-.972l-.722-.491L2 6.223l-.158-1.008l.656-.722l.88.06l.224.061l.893.686l1.906 1.476l2.49 1.833l.364.304l.146-.104l.018-.072l-.164-.274l-1.354-2.446l-1.445-2.49l-.644-1.032l-.17-.619a3 3 0 0 1-.103-.729L6.287.133L6.7 0l.995.134l.42.364l.619 1.415L9.735 4.14l1.555 3.03l.455.898l.243.832l.09.255h.159V9.01l.127-1.706l.237-2.095l.23-2.695l.08-.76l.376-.91l.747-.492l.583.28l.48.685l-.067.444l-.286 1.851l-.558 2.903l-.365 1.942h.213l.243-.242l.983-1.306l1.652-2.064l.728-.82l.85-.904l.547-.431h1.032l.759 1.129l-.34 1.166l-1.063 1.347l-.88 1.142l-1.263 1.7l-.79 1.36l.074.11l.188-.02l2.853-.606l1.542-.28l1.84-.315l.832.388l.09.395l-.327.807l-1.967.486l-2.307.462l-3.436.813l-.043.03l.049.061l1.548.146l.662.036h1.62l3.018.225l.79.522l.473.638l-.08.485l-1.213.62l-1.64-.389l-3.825-.91l-1.31-.329h-.183v.11l1.093 1.068l2.003 1.81l2.508 2.33l.127.578l-.321.455l-.34-.049l-2.204-1.657l-.85-.747l-1.925-1.62h-.127v.17l.443.649l2.343 3.521l.122 1.08l-.17.353l-.607.213l-.668-.122l-1.372-1.924l-1.415-2.168l-1.141-1.943l-.14.08l-.674 7.254l-.316.37l-.728.28l-.607-.461l-.322-.747l.322-1.476l.388-1.924l.316-1.53l.285-1.9l.17-.632l-.012-.042l-.14.018l-1.432 1.967l-2.18 2.945l-1.724 1.845l-.413.164l-.716-.37l.066-.662l.401-.589l2.386-3.036l1.439-1.882l.929-1.086l-.006-.158h-.055L4.138 18.56l-1.13.146l-.485-.456l.06-.746l.231-.243l1.907-1.312Z"/>
       </svg>`;
     }
-    // Codex (OpenAI blossom)
     return `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/>
     </svg>`;
@@ -856,7 +780,7 @@
       badgeBg: "var(--agy-badge-bg)",
       badgeFg: "#4285F4",
       glow: "rgba(79, 156, 255, 0.55)",
-      border: "rgba(79, 156, 255, 0.42)"
+      border: "rgba(79, 156, 255, 0.36)"
     },
     claude: {
       name: "Claude",
@@ -866,7 +790,7 @@
       badgeBg: "var(--claude-badge-bg)",
       badgeFg: "var(--claude-fg)",
       glow: "rgba(229, 133, 96, 0.55)",
-      border: "rgba(229, 133, 96, 0.42)"
+      border: "rgba(229, 133, 96, 0.36)"
     },
     codex: {
       name: "Codex",
@@ -876,13 +800,13 @@
       badgeBg: "var(--codex-badge-bg)",
       badgeFg: "var(--codex-fg)",
       glow: "rgba(45, 212, 159, 0.55)",
-      border: "rgba(45, 212, 159, 0.42)"
+      border: "rgba(45, 212, 159, 0.36)"
     }
   };
 
   let currentSnapshot = null;
   let displayMode = "left";
-  let selectedProviderId = null;
+  let expandedIds = new Set();
   let inSettings = false;
 
   function postAction(payload) {
@@ -911,17 +835,17 @@
     return (THEME[providerId] && THEME[providerId].accent) || "#2DD49F";
   }
 
-  function headlineRemaining(p) {
-    if (p.status !== "ok" || !p.groups || p.groups.length === 0) return null;
-    let minRem = null;
+  function primaryWindow(p) {
+    if (p.status !== "ok" || !p.groups) return null;
+    let best = null;
     for (const g of p.groups) {
       for (const w of (g.windows || [])) {
-        if (minRem === null || w.remaining_percent < minRem) {
-          minRem = w.remaining_percent;
+        if (best === null || w.remaining_percent < best.remaining_percent) {
+          best = w;
         }
       }
     }
-    return minRem;
+    return best;
   }
 
   function formatResetTooltip(iso) {
@@ -950,62 +874,50 @@
     return `Resets ${mins}m`;
   }
 
-  function renderDial(p) {
-    const theme = THEME[p.id] || THEME.codex;
-    const rem = headlineRemaining(p);
-    const radius = 19;
-    const circ = 2 * Math.PI * radius;
-
-    const isSelected = selectedProviderId === p.id;
-    const isDimmed = selectedProviderId !== null && !isSelected;
-
-    let arcHtml = "";
-    let centerHtml = "";
-
-    if (rem !== null) {
-      const value = displayMode === "left" ? rem : (100 - rem);
-      const clamped = Math.max(0, Math.min(100, value));
-      const offset = circ * (1 - clamped / 100);
-      const stroke = ringColor(p.id, rem);
-      arcHtml = `<circle class="dial-arc" cx="24" cy="24" r="${radius}" stroke="${stroke}" stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}" style="filter: drop-shadow(0 0 3px ${stroke}55);" />`;
-      centerHtml = `<div class="dial-center">${Math.round(clamped)}%</div>`;
-    } else if (p.status === "auth_required") {
-      centerHtml = `
-        <div class="dial-center muted" title="Sign in required">
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3.5" y="7" width="9" height="6.5" rx="1.8"/>
-            <path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/>
-          </svg>
-        </div>`;
-    } else {
-      centerHtml = `<div class="dial-center muted">—</div>`;
-    }
-
-    return `
-      <button class="dial-tile ${isSelected ? "selected" : ""} ${isDimmed ? "dimmed" : ""}" data-select="${escapeHtml(p.id)}" style="--tile-accent: ${theme.border};" title="Focus ${escapeHtml(p.name)}">
-        <div class="dial-svg-wrap">
-          <svg class="dial-svg" viewBox="0 0 48 48">
-            <circle class="dial-track" cx="24" cy="24" r="${radius}" />
-            ${arcHtml}
-          </svg>
-          ${centerHtml}
-        </div>
-        <span class="dial-label">
-          <span class="dial-mini-icon" style="color:${theme.badgeFg}">${providerSvg(p.id, "dial_" + p.id)}</span>
-          <span>${escapeHtml(p.name)}</span>
-        </span>
-      </button>
-    `;
-  }
-
   function renderProvider(p) {
     const theme = THEME[p.id] || THEME.codex;
     const planHtml = p.plan ? `<span class="plan-pill">${escapeHtml(p.plan)}</span>` : "";
-    const hidden = selectedProviderId !== null && selectedProviderId !== p.id;
-    const focused = selectedProviderId === p.id;
+    const hasDetails = p.status === "ok" && p.groups && p.groups.length > 0;
+    const isExpanded = hasDetails && expandedIds.has(p.id);
+    const lead = primaryWindow(p);
 
-    let bodyHtml = "";
-    if (p.status === "ok" && p.groups && p.groups.length > 0) {
+    let subText = "";
+    let rightHtml = "";
+
+    if (hasDetails && lead) {
+      const rem = Math.max(0, Math.min(100, lead.remaining_percent));
+      const shown = displayMode === "left" ? rem : (100 - rem);
+      const r = 13.5;
+      const circ = 2 * Math.PI * r;
+      const offset = circ * (1 - shown / 100);
+      const stroke = ringColor(p.id, rem);
+
+      const countdown = formatLiveCountdown(lead);
+      subText = countdown ? `${lead.label} · ${countdown}` : lead.label;
+
+      rightHtml = `
+        <div class="mini-ring">
+          <svg viewBox="0 0 34 34">
+            <circle class="ring-track" cx="17" cy="17" r="${r}" />
+            <circle class="ring-arc" cx="17" cy="17" r="${r}" stroke="${stroke}" stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}" style="filter: drop-shadow(0 0 2.5px ${stroke}55);" />
+          </svg>
+          <span class="ring-val">${Math.round(shown)}%</span>
+        </div>
+        <svg class="chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="4.2 2.5 7.8 6 4.2 9.5"/>
+        </svg>
+      `;
+    } else if (p.status === "ok") {
+      subText = "No active limits";
+    } else {
+      subText = p.status_message || (p.status === "auth_required" ? "Sign in required" : "Unavailable");
+      if (p.login_command) {
+        rightHtml = `<button class="action-btn" data-login="${escapeHtml(p.login_command)}">Sign in →</button>`;
+      }
+    }
+
+    let detailsHtml = "";
+    if (hasDetails) {
       const groupsHtml = p.groups.map(g => {
         const titleHtml = g.title ? `<span class="group-title">${escapeHtml(g.title)}</span>` : "";
         const windowsHtml = g.windows.map(w => {
@@ -1035,38 +947,31 @@
         }).join("");
         return `<div class="group">${titleHtml}${windowsHtml}</div>`;
       }).join("");
-      bodyHtml = `<div class="groups">${groupsHtml}</div>`;
-    } else if (p.status === "ok") {
-      bodyHtml = `<div class="status-msg">No active usage limits reported</div>`;
-    } else {
-      const msg = p.status_message || (p.status === "auth_required" ? "Sign in required" : "Unavailable");
-      const btnHtml = p.login_command
-        ? `<button class="action-btn" data-login="${escapeHtml(p.login_command)}">Sign in →</button>`
-        : "";
-      bodyHtml = `
-        <div class="status-box">
-          <div class="status-left">
-            <span class="status-dot"></span>
-            <span class="status-msg">${escapeHtml(msg)}</span>
-          </div>
-          ${btnHtml}
-        </div>
-      `;
+      const noteHtml = p.footer_note ? `<div class="footer-note">${escapeHtml(p.footer_note)}</div>` : "";
+      detailsHtml = `<div class="card-details">${groupsHtml}${noteHtml}</div>`;
     }
 
-    const noteHtml = p.footer_note ? `<div class="footer-note">${escapeHtml(p.footer_note)}</div>` : "";
+    const summaryTag = hasDetails ? "button" : "div";
+    const summaryAttrs = hasDetails
+      ? `class="card-summary" data-expand="${escapeHtml(p.id)}" aria-expanded="${isExpanded ? "true" : "false"}"`
+      : `class="card-summary static"`;
 
     return `
-      <div class="card ${hidden ? "hidden" : ""} ${focused ? "focused" : ""}" style="--accent-glow: ${theme.glow}; --accent-border: ${theme.border}; --badge-bg: ${theme.badgeBg}; --badge-fg: ${theme.badgeFg};">
-        <div class="card-header">
-          <div class="provider-id">
+      <div class="card ${isExpanded ? "expanded" : ""}" style="--accent-glow: ${theme.glow}; --accent-border: ${theme.border}; --badge-bg: ${theme.badgeBg}; --badge-fg: ${theme.badgeFg};">
+        <${summaryTag} ${summaryAttrs}>
+          <div class="summary-left">
             <span class="provider-badge">${providerSvg(p.id, "card_" + p.id)}</span>
-            <span class="provider-name">${escapeHtml(p.name)}</span>
+            <div class="provider-meta">
+              <div class="provider-title-row">
+                <span class="provider-name">${escapeHtml(p.name)}</span>
+                ${planHtml}
+              </div>
+              <span class="provider-sub">${escapeHtml(subText)}</span>
+            </div>
           </div>
-          ${planHtml}
-        </div>
-        ${bodyHtml}
-        ${noteHtml}
+          <div class="summary-right">${rightHtml}</div>
+        </${summaryTag}>
+        ${detailsHtml}
       </div>
     `;
   }
@@ -1104,9 +1009,7 @@
       btn.addEventListener("click", () => {
         const id = btn.getAttribute("data-toggle-provider");
         const nextVisible = btn.getAttribute("data-visible") !== "1";
-        if (!nextVisible && selectedProviderId === id) {
-          selectedProviderId = null;
-        }
+        if (!nextVisible) expandedIds.delete(id);
         postAction({ action: "set_provider_visible", id, visible: nextVisible });
       });
     });
@@ -1141,8 +1044,9 @@
   function render() {
     if (!currentSnapshot) return;
     const providers = currentSnapshot.providers || [];
-    if (selectedProviderId && !providers.some(p => p.id === selectedProviderId)) {
-      selectedProviderId = null;
+    const validIds = new Set(providers.map(p => p.id));
+    for (const id of Array.from(expandedIds)) {
+      if (!validIds.has(id)) expandedIds.delete(id);
     }
 
     document.getElementById("updatedLabel").textContent = currentSnapshot.updated_label
@@ -1153,36 +1057,32 @@
       b.classList.toggle("active", b.getAttribute("data-mode") === displayMode);
     });
 
-    const dialsEl = document.getElementById("dials");
-    if (providers.length >= 2) {
-      dialsEl.className = `dials cols-${providers.length === 2 ? 2 : 3}`;
-      dialsEl.innerHTML = providers.map(renderDial).join("");
-      dialsEl.querySelectorAll("[data-select]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const id = btn.getAttribute("data-select");
-          selectedProviderId = (selectedProviderId === id) ? null : id;
-          render();
-        });
-      });
-    } else {
-      dialsEl.className = "dials hidden";
-      dialsEl.innerHTML = "";
-    }
-
     const container = document.getElementById("providers");
     if (providers.length === 0) {
       container.innerHTML = `
         <div class="empty-state">
           <div class="empty-title">All accounts hidden</div>
-          <div class="empty-sub">Enable Antigravity, Claude, or Codex in Settings to track usage.</div>
+          <div class="empty-sub">Enable Antigravity, Claude, or Codex in Settings.</div>
           <button class="action-btn" id="openSettingsEmpty">Open Settings</button>
         </div>
       `;
       document.getElementById("openSettingsEmpty").addEventListener("click", () => setView(true));
     } else {
       container.innerHTML = providers.map(renderProvider).join("");
-      container.querySelectorAll("[data-login]").forEach(btn => {
+      container.querySelectorAll("[data-expand]").forEach(btn => {
         btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-expand");
+          if (expandedIds.has(id)) {
+            expandedIds.delete(id);
+          } else {
+            expandedIds.add(id);
+          }
+          render();
+        });
+      });
+      container.querySelectorAll("[data-login]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
           postAction({ action: "login", command: btn.getAttribute("data-login") });
         });
       });
@@ -1238,8 +1138,8 @@
     if (e.key === "Escape") {
       if (inSettings) {
         setView(false);
-      } else if (selectedProviderId !== null) {
-        selectedProviderId = null;
+      } else if (expandedIds.size > 0) {
+        expandedIds.clear();
         render();
       } else {
         postAction({ action: "close" });
