@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Headroom</title>
+<style>
+  :root {
+    --text-primary: rgba(20, 20, 22, 0.92);
+    --text-secondary: rgba(20, 20, 22, 0.56);
+    --text-tertiary: rgba(20, 20, 22, 0.38);
+    --card-bg: rgba(255, 255, 255, 0.52);
+    --card-border: rgba(0, 0, 0, 0.065);
+    --track-bg: rgba(0, 0, 0, 0.085);
+    --divider: rgba(0, 0, 0, 0.075);
+    --pill-bg: rgba(0, 0, 0, 0.06);
+    --btn-hover: rgba(0, 0, 0, 0.07);
+    --btn-active: rgba(0, 0, 0, 0.12);
+    --accent-btn-bg: rgba(20, 20, 22, 0.88);
+    --accent-btn-text: #ffffff;
+    --bar-high: #28cd41;
+    --bar-mid: #ff9f0a;
+    --bar-low: #ff3b30;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text-primary: rgba(255, 255, 255, 0.93);
+      --text-secondary: rgba(255, 255, 255, 0.56);
+      --text-tertiary: rgba(255, 255, 255, 0.36);
+      --card-bg: rgba(255, 255, 255, 0.065);
+      --card-border: rgba(255, 255, 255, 0.085);
+      --track-bg: rgba(255, 255, 255, 0.11);
+      --divider: rgba(255, 255, 255, 0.09);
+      --pill-bg: rgba(255, 255, 255, 0.09);
+      --btn-hover: rgba(255, 255, 255, 0.09);
+      --btn-active: rgba(255, 255, 255, 0.14);
+      --accent-btn-bg: rgba(255, 255, 255, 0.9);
+      --accent-btn-text: #141416;
+      --bar-high: #30d158;
+      --bar-mid: #ffd60a;
+      --bar-low: #ff453a;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  html, body {
+    width: 100%;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  .app {
+    padding: 13px 13px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .brand-icon {
+    width: 15px;
+    height: 15px;
+    color: var(--text-primary);
+    opacity: 0.9;
+  }
+
+  .brand-name {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .updated {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .icon-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease;
+  }
+
+  .icon-btn:hover {
+    background: var(--btn-hover);
+    color: var(--text-primary);
+  }
+
+  .icon-btn:active {
+    background: var(--btn-active);
+  }
+
+  .icon-btn.spinning svg {
+    animation: spin 750ms linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Provider Cards */
+  .providers {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 0.5px solid var(--card-border);
+    border-radius: 10px;
+    padding: 10px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .provider-id {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .provider-icon {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    color: var(--text-primary);
+    opacity: 0.85;
+  }
+
+  .provider-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .plan-pill {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--pill-bg);
+    padding: 1.5px 6px;
+    border-radius: 999px;
+    letter-spacing: 0.01em;
+  }
+
+  .groups {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .group-title {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--text-tertiary);
+    letter-spacing: 0.01em;
+    margin-bottom: -2px;
+  }
+
+  .window {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .window-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .window-label {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .window-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .reset-text {
+    font-size: 10.5px;
+    color: var(--text-tertiary);
+  }
+
+  .pct {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+    min-width: 34px;
+    text-align: right;
+  }
+
+  .track {
+    width: 100%;
+    height: 4.5px;
+    border-radius: 999px;
+    background: var(--track-bg);
+    overflow: hidden;
+  }
+
+  .fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
+  }
+
+  .fill.high { background: var(--bar-high); }
+  .fill.mid  { background: var(--bar-mid); }
+  .fill.low  { background: var(--bar-low); }
+
+  /* Auth / Error state */
+  .status-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2px 0;
+  }
+
+  .status-msg {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+  }
+
+  .action-btn {
+    border: none;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    background: var(--accent-btn-bg);
+    color: var(--accent-btn-text);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: opacity 120ms ease;
+  }
+
+  .action-btn:hover {
+    opacity: 0.86;
+  }
+
+  .footer-note {
+    font-size: 10.5px;
+    color: var(--text-tertiary);
+    padding-top: 2px;
+  }
+
+  /* Loading skeleton */
+  .skeleton-bar {
+    height: 4.5px;
+    width: 100%;
+    border-radius: 999px;
+    background: var(--track-bg);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .skeleton-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(128,128,128,0.22), transparent);
+    animation: shimmer 1.2s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  /* Footer */
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 2px 0;
+    border-top: 0.5px solid var(--divider);
+  }
+
+  .text-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 120ms ease, color 120ms ease;
+  }
+
+  .text-btn:hover {
+    background: var(--btn-hover);
+    color: var(--text-primary);
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--text-tertiary);
+    transition: background 150ms ease;
+  }
+
+  .dot.on {
+    background: var(--bar-high);
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="header">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+        <rect x="2" y="2.2" width="14" height="1.9" rx="0.95" />
+        <rect x="2.7" y="6.8" width="2.8" height="8.8" rx="1.2" />
+        <rect x="7.6" y="9.6" width="2.8" height="6.0" rx="1.2" />
+        <rect x="12.5" y="5.6" width="2.8" height="10.0" rx="1.2" />
+      </svg>
+      <span class="brand-name">Headroom</span>
+    </div>
+    <div class="header-right">
+      <span class="updated" id="updatedLabel">Syncing…</span>
+      <button class="icon-btn" id="refreshBtn" title="Refresh" aria-label="Refresh">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13.5 8a5.5 5.5 0 1 1-1.35-3.6" />
+          <path d="M13.5 2.5v2.7h-2.7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="providers" id="providers">
+    <div class="card">
+      <div class="card-header"><span class="provider-name">Antigravity</span></div>
+      <div class="skeleton-bar"></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="provider-name">Claude</span></div>
+      <div class="skeleton-bar"></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="provider-name">Codex</span></div>
+      <div class="skeleton-bar"></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <button class="text-btn" id="loginItemBtn" title="Start Headroom automatically when you log in">
+      <span class="dot" id="loginItemDot"></span>
+      <span>Launch at login</span>
+    </button>
+    <button class="text-btn" id="quitBtn">Quit</button>
+  </div>
+</div>
+
+<script>
+  const ICONS = {
+    antigravity: `<svg class="provider-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.4l1.55 4.25L13.8 7.2l-4.25 1.55L8 13l-1.55-4.25L2.2 7.2l4.25-1.55L8 1.4z"/></svg>`,
+    claude: `<svg class="provider-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 2v12M2 8h12M3.76 3.76l8.48 8.48M12.24 3.76l-8.48 8.48"/></svg>`,
+    codex: `<svg class="provider-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 4.5 2 8 5 11.5"/><polyline points="11 4.5 14 8 11 11.5"/><line x1="9" y1="3.5" x2="7" y2="12.5"/></svg>`
+  };
+
+  function postAction(payload) {
+    try {
+      window.webkit.messageHandlers.headroom.postMessage(payload);
+    } catch (_) {}
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function barTone(remaining) {
+    if (remaining >= 50) return "high";
+    if (remaining >= 20) return "mid";
+    return "low";
+  }
+
+  function formatPct(val) {
+    const rounded = Math.round(val);
+    return `${rounded}%`;
+  }
+
+  function renderProvider(p) {
+    const icon = ICONS[p.id] || "";
+    const planHtml = p.plan ? `<span class="plan-pill">${escapeHtml(p.plan)}</span>` : "";
+
+    let bodyHtml = "";
+    if (p.status === "ok" && p.groups && p.groups.length > 0) {
+      const groupsHtml = p.groups.map(g => {
+        const titleHtml = g.title ? `<div class="group-title">${escapeHtml(g.title)}</div>` : "";
+        const windowsHtml = g.windows.map(w => {
+          const rem = Math.max(0, Math.min(100, w.remaining_percent));
+          const tone = barTone(rem);
+          const resetHtml = w.reset_label ? `<span class="reset-text">${escapeHtml(w.reset_label)}</span>` : "";
+          return `
+            <div class="window">
+              <div class="window-row">
+                <span class="window-label">${escapeHtml(w.label)}</span>
+                <span class="window-meta">
+                  ${resetHtml}
+                  <span class="pct">${formatPct(rem)}</span>
+                </span>
+              </div>
+              <div class="track">
+                <div class="fill ${tone}" style="width: ${rem.toFixed(1)}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+        return `<div class="group">${titleHtml}${windowsHtml}</div>`;
+      }).join("");
+      bodyHtml = `<div class="groups">${groupsHtml}</div>`;
+    } else if (p.status === "ok") {
+      bodyHtml = `<div class="status-msg">No active usage limits reported</div>`;
+    } else {
+      const msg = p.status_message || (p.status === "auth_required" ? "Sign in required" : "Unavailable");
+      const btnHtml = p.login_command
+        ? `<button class="action-btn" data-login="${escapeHtml(p.login_command)}">Sign in</button>`
+        : "";
+      bodyHtml = `
+        <div class="status-box">
+          <span class="status-msg">${escapeHtml(msg)}</span>
+          ${btnHtml}
+        </div>
+      `;
+    }
+
+    const noteHtml = p.footer_note ? `<div class="footer-note">${escapeHtml(p.footer_note)}</div>` : "";
+
+    return `
+      <div class="card">
+        <div class="card-header">
+          <div class="provider-id">
+            ${icon}
+            <span class="provider-name">${escapeHtml(p.name)}</span>
+          </div>
+          ${planHtml}
+        </div>
+        ${bodyHtml}
+        ${noteHtml}
+      </div>
+    `;
+  }
+
+  function notifyHeight() {
+    requestAnimationFrame(() => {
+      const h = Math.ceil(document.getElementById("app").getBoundingClientRect().height);
+      if (h > 80) {
+        postAction({ action: "resize", height: h });
+      }
+    });
+  }
+
+  window.setLoading = function(loading) {
+    const btn = document.getElementById("refreshBtn");
+    if (loading) {
+      btn.classList.add("spinning");
+    } else {
+      btn.classList.remove("spinning");
+    }
+  };
+
+  window.renderSnapshot = function(snapshot) {
+    window.setLoading(false);
+    document.getElementById("updatedLabel").textContent = snapshot.updated_label || "";
+    const container = document.getElementById("providers");
+    container.innerHTML = (snapshot.providers || []).map(renderProvider).join("");
+
+    const dot = document.getElementById("loginItemDot");
+    if (snapshot.launch_at_login) {
+      dot.classList.add("on");
+    } else {
+      dot.classList.remove("on");
+    }
+
+    container.querySelectorAll("[data-login]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        postAction({ action: "login", command: btn.getAttribute("data-login") });
+      });
+    });
+
+    notifyHeight();
+  };
+
+  document.getElementById("refreshBtn").addEventListener("click", () => {
+    window.setLoading(true);
+    postAction({ action: "refresh" });
+  });
+
+  document.getElementById("loginItemBtn").addEventListener("click", () => {
+    postAction({ action: "toggle_login_item" });
+  });
+
+  document.getElementById("quitBtn").addEventListener("click", () => {
+    postAction({ action: "quit" });
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      postAction({ action: "close" });
+    }
+  });
+
+  notifyHeight();
+</script>
+</body>
+</html>
