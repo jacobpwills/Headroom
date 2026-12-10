@@ -25,38 +25,38 @@ NSGraphicsContext.saveGraphicsState()
 let ctx = NSGraphicsContext(bitmapImageRep: rep)!
 NSGraphicsContext.current = ctx
 
-// macOS squircle background with subtle dark obsidian gradient
+// macOS squircle background with obsidian gradient
 let inset: CGFloat = 92
 let bgRect = NSRect(x: inset, y: inset, width: size.width - inset * 2, height: size.height - inset * 2)
 let bgPath = NSBezierPath(roundedRect: bgRect, xRadius: 196, yRadius: 196)
 
 let grad = NSGradient(colors: [
-    NSColor(calibratedRed: 0.14, green: 0.15, blue: 0.18, alpha: 1.0),
-    NSColor(calibratedRed: 0.06, green: 0.065, blue: 0.08, alpha: 1.0)
+    NSColor(calibratedRed: 0.14, green: 0.145, blue: 0.17, alpha: 1.0),
+    NSColor(calibratedRed: 0.055, green: 0.06, blue: 0.075, alpha: 1.0)
 ])!
 grad.draw(in: bgPath, angle: -90)
 
-// Subtle top highlight rim
+// Subtle rim highlight
 NSColor(calibratedWhite: 1.0, alpha: 0.14).setStroke()
 bgPath.lineWidth = 4
 bgPath.stroke()
 
-// Headroom ceiling bar (crisp off-white)
+// Headroom floating ceiling bar (crisp off-white)
 NSColor(calibratedWhite: 0.96, alpha: 1.0).setFill()
-let ceiling = NSRect(x: 248, y: 716, width: 528, height: 64)
-NSBezierPath(roundedRect: ceiling, xRadius: 32, yRadius: 32).fill()
+let ceiling = NSRect(x: 244, y: 710, width: 536, height: 68)
+NSBezierPath(roundedRect: ceiling, xRadius: 34, yRadius: 34).fill()
 
-// Three vertical headroom bars with subtle semantic accents
-let bars: [(NSRect, NSColor)] = [
-    (NSRect(x: 274, y: 244, width: 108, height: 344), NSColor(calibratedRed: 0.25, green: 0.84, blue: 0.42, alpha: 1.0)),
-    (NSRect(x: 458, y: 244, width: 108, height: 238), NSColor(calibratedWhite: 0.94, alpha: 0.92)),
-    (NSRect(x: 642, y: 244, width: 108, height: 396), NSColor(calibratedWhite: 0.94, alpha: 0.92)),
-]
+// Crossbar drawn underneath the pillars so the vertical pillars cap it cleanly
+NSColor(calibratedRed: 0.19, green: 0.82, blue: 0.35, alpha: 1.0).setFill()
+let crossbar = NSRect(x: 344, y: 382, width: 336, height: 68)
+NSBezierPath(roundedRect: crossbar, xRadius: 34, yRadius: 34).fill()
 
-for (rect, color) in bars {
-    color.setFill()
-    NSBezierPath(roundedRect: rect, xRadius: 46, yRadius: 46).fill()
-}
+// Minimal geometric H pillars beneath the ceiling gap
+NSColor(calibratedWhite: 0.96, alpha: 1.0).setFill()
+let leftPillar = NSRect(x: 304, y: 246, width: 82, height: 340)
+let rightPillar = NSRect(x: 638, y: 246, width: 82, height: 340)
+NSBezierPath(roundedRect: leftPillar, xRadius: 41, yRadius: 41).fill()
+NSBezierPath(roundedRect: rightPillar, xRadius: 41, yRadius: 41).fill()
 
 NSGraphicsContext.restoreGraphicsState()
 

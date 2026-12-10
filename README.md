@@ -1,8 +1,18 @@
-# Headroom
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.svg" />
+    <img alt="Headroom" src="assets/logo-light.svg" width="240" />
+  </picture>
+</p>
 
-A lightweight, native Rust macOS menu bar app that tracks your live remaining quota across **Antigravity**, **Claude**, and **Codex** — zero manual setup required.
+<p align="center">
+  A lightweight, native Rust macOS menu bar app for live <strong>Antigravity</strong>, <strong>Claude</strong>, and <strong>Codex</strong> usage.
+</p>
 
-Click the minimalist logo in your macOS top bar to open a clean frosted-glass popover showing exact remaining percentages, progress bars, and reset countdowns pulled directly from your signed-in local accounts.
+---
+
+Click the minimalist **Headroom** mark in your macOS top bar to open a frosted-glass popover showing exact remaining quota percentages, progress bars, and reset countdowns pulled directly from your signed-in local accounts — zero manual setup required.
 
 ## How It Works
 
